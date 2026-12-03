@@ -23,6 +23,7 @@ __pycache__/
 *.log
 *.tmp
 node_modules/
+/.fabrica-macos/
 
 # las notas internas de trabajo (se quedan en el PC donde se desarrolla)
 BITACORA.md

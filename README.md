@@ -9,6 +9,31 @@ de 60 s listo para Shorts, TikTok y Reels, con su descripción y sus créditos.
 Abre `instalar-windows.bat` para instalar las dependencias. Luego inicia sesión con `codex login` y abre
 `iniciar-windows.bat`. El panel se abre en `http://127.0.0.1:8421`. [Guía de Windows](LEEME-WINDOWS.md).
 
+## macOS
+
+Desde Terminal, abre la carpeta del proyecto con `cd "/ruta/a/fabrica-codex"`. Instala Python 3.11 o posterior con SQLite FTS5, Node.js 22 o posterior con npm y npx (se recomienda Node.js 24 LTS) y FFmpeg con ffprobe. Si ya usas [Homebrew](https://docs.brew.sh/Installation), puedes instalarlos con `brew install python@3.13 node@24 ffmpeg`. En Apple Silicon, abre Terminal de forma nativa. En Intel, necesitas versiones x86_64 compatibles con tu versión de macOS. En ese caso, comprueba qué paquetes están disponibles antes de instalar.
+
+1. **Instalar.** Ejecuta `/bin/bash instalar-macos.command`. Crea el entorno Python en `.fabrica-macos/`, reutiliza Codex CLI si lo tienes y, si hace falta, lo instala dentro del proyecto. Prepara las versiones de HyperFrames fijadas en el motor y su navegador. Al terminar, muestra el comando para iniciar sesión en Codex.
+2. **Iniciar.** Ejecuta `/bin/bash iniciar-macos.command` y abre la dirección que aparece en Terminal. Crea la contraseña del panel y añade un proveedor de voz en **Ajustes → Cuentas**. El render corre en el Mac. Añade `--comprobar` al comando de inicio si solo quieres revisar el entorno.
+
+Si prefieres abrirlos desde Finder, concede permiso de ejecución una vez con `chmod +x instalar-macos.command iniciar-macos.command`.
+
+Si HyperFrames no puede preparar su navegador, instala [Chrome para tu Mac](https://www.google.com/chrome/) y, en la misma sesión de Terminal donde vas a instalar e iniciar, exporta su ruta:
+
+```bash
+export HYPERFRAMES_BROWSER_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+/bin/bash instalar-macos.command
+```
+
+La biblioteca de música y efectos se descarga aparte. Si ya tienes una copia, colócala en `sonidos/` o exporta `FABRICA_SONIDOS` con su ruta antes de iniciar. Para descargarla en la carpeta del proyecto, reserva unos 15 GB y ejecuta:
+
+```bash
+mkdir -p sonidos
+curl -fL -C - -o sonidos.tar.parte https://recursos.skilio.com/fabrica-sonidos/sonidos.tar &&
+  tar -xf sonidos.tar.parte -C sonidos &&
+  .fabrica-macos/python/bin/python herramientas/biblioteca.py estado sonidos
+```
+
 ## Qué necesitas en una VPS
 
 - Una **VPS con Ubuntu 24.04**: una KVM 2 de Hostinger va sobrada (2 núcleos, 8 GB).
