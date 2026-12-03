@@ -4,7 +4,12 @@ Shorts animados con IA mientras duermes. Escribes una idea (o eliges un nicho y 
 historia, escribe el guion, pone la voz, monta las escenas 3D, elige música y efectos y te deja el vídeo vertical de menos
 de 60 s listo para Shorts, TikTok y Reels, con su descripción y sus créditos.
 
-## Qué necesitas
+## Windows
+
+Abre `instalar-windows.bat` para instalar las dependencias. Luego inicia sesión con `codex login` y abre
+`iniciar-windows.bat`. El panel se abre en `http://127.0.0.1:8421`. [Guía de Windows](LEEME-WINDOWS.md).
+
+## Qué necesitas en una VPS
 
 - Una **VPS con Ubuntu 24.04**: una KVM 2 de Hostinger va sobrada (2 núcleos, 8 GB).
 - Una cuenta de ChatGPT con acceso a **Codex**: es el director de cada vídeo.
@@ -15,7 +20,7 @@ La música y los efectos no piden nada: la fábrica trae su propia biblioteca de
 unos ocho mil efectos, con licencias Creative Commons que permiten monetizar) y Codex elige de ahí en cada vídeo. La
 atribución va sola en la descripción.
 
-## Instalar (una línea)
+## Instalar en Ubuntu
 
 En la consola web de tu VPS (en Hostinger: **VPS → Consola web**, como root), pega:
 

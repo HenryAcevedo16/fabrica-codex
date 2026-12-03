@@ -3,21 +3,18 @@
 Esta edición usa Codex CLI y render local en Windows.
 `panel/instalar.sh` es solo para la VPS Ubuntu: en Windows NO se usa.
 
-## Instalar (una vez, en PowerShell)
-    winget install Python.Python.3.13
-    winget install OpenJS.NodeJS.LTS
-    winget install Gyan.FFmpeg
-    winget install Google.Chrome
-    npm install -g @openai/codex
-    codex login
-    codex login status
+## Instalación automática
 
-Cierra y abre PowerShell para que cojan el PATH. Comprueba: `python --version` (3.11+), `node --version`, `ffmpeg -version`.
+Descomprime el proyecto en una carpeta y abre `instalar-windows.bat` con doble clic. Comprueba Python, Node.js, FFmpeg, Chrome y Codex CLI, instala lo que falta y prepara la versión de HyperFrames y su navegador.
+
+WinGet está disponible a través de **Instalador de aplicaciones** en Microsoft Store. Windows puede pedir permiso antes de instalar algunos programas.
+
+Para instalar y renderizar la escena de prueba en la misma ejecución, abre PowerShell en la carpeta y ejecuta `.\instalar-windows.bat -ProbarRender`.
 
 ## Arrancar
-1. Descomprime el zip, p. ej. en `E:\fabrica`.
-2. Ejecuta `codex login` en PowerShell si el CLI todavía no tiene sesión. Abre `iniciar-windows.bat` con doble clic.
-3. Se abre http://127.0.0.1:8421: crea la contraseña y prueba a generar una idea o un guion con Codex. Para crear MP4 con narración, guarda una clave de ElevenLabs, Fish Audio o Cartesia en Ajustes → Cuentas. El render es local.
+1. Abre una terminal nueva y ejecuta `codex login` si todavía no tienes sesión iniciada.
+2. Abre `iniciar-windows.bat` con doble clic.
+3. Entra en `http://127.0.0.1:8421` y configura tu contraseña del panel. Para generar un MP4 narrado, añade una clave de ElevenLabs, Fish Audio o Cartesia en **Ajustes → Cuentas**.
 
 ## Voces en español (por API)
 Con ElevenLabs o Fish, el selector «Voz» del panel muestra las voces de TU cuenta, las que hablan español primero.
