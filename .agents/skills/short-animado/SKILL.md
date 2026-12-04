@@ -1,6 +1,6 @@
 ---
 name: short-animado
-description: El procedimiento completo de la fábrica de shorts para hacer un short animado narrado (personajes 2D en un mundo 3D de dibujos, unos 60 s, con subtítulos de una palabra) a partir de una idea, un enlace o solo un nicho; investigación, guion, voz del proveedor configurado, plan de planos, platós y escena con el motor, sonido, render en una máquina alquilada, crítica, máster y control de calidad. Úsala siempre que haya que hacer, continuar, corregir o rehacer un vídeo de `videos/<nombre>/`.
+description: El procedimiento completo de la fábrica de shorts para hacer un short animado narrado (personajes 2D en un mundo 3D de dibujos, de 60 a 80 s, con subtítulos de una palabra) a partir de una idea, un enlace o solo un nicho; investigación, guion, voz del proveedor configurado, plan de planos, platós y escena con el motor, sonido, render en una máquina alquilada, crítica, máster y control de calidad. Úsala siempre que haya que hacer, continuar, corregir o rehacer un vídeo de `videos/<nombre>/`.
 ---
 
 # Hacer un short animado
@@ -55,18 +55,19 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
 1. Si existe `formato/referencias/` (material de estudio propio; no viene en el repositorio), mira `ganchos.md` y dos o tres
    guiones enteros de `transcripciones.md` para tener el ritmo en el oído. No se copia ninguna frase. Si no existe, la
    tabla de ganchos de la biblia (§ 3.2) basta.
-2. Escribe **tres ganchos** de moldes distintos y elige el que más promete con menos palabras.
+2. Escribe **tres ganchos en forma de pregunta** y elige el que promete el detalle raro con menos palabras. La segunda
+   frase ya entra en el caso. El mecanismo responde la pregunta antes del remate.
 3. Escribe el guion con la tabla del § 3.3 de la biblia, en el idioma del encargo y con sus reglas (§ 3.6): escrito de
    primeras en ese idioma, no traducido.
 4. `V/guion.txt`: **solo lo que dice la voz, una frase por línea**, sin acotaciones ni títulos. Las cifras, en letra («doce
    metros», «thirty-nine feet»), para que la voz no las lea a su manera.
 5. `V/guion.md`: los tres ganchos y por qué ganó uno, el guion con su tramo al lado de cada frase (gancho, situación, burla,
-   escalada, pregunta, mecanismo, remate) y la cuenta de palabras (`Measure-Object -Word`: se cuenta con la orden, no a ojo).
+   escalada, mecanismo, remate) y la cuenta de palabras (`Measure-Object -Word`: se cuenta con la orden, no a ojo).
 6. Llama al **`verificador`** con el nombre del vídeo y aplica sus correcciones (`V/verificacion.md`).
 
-**No pasa si**: tiene menos de 190 o más de 220 palabras (en español de Latinoamérica, de 185 a 212); la primera frase no
-se entiende sola o no es un hecho paradójico; falta la burla en boca de un personaje, la pregunta, el mecanismo con su
-comparación o el remate; la última frase no es el remate; o el verificador dice «no se sostiene».
+**No pasa si**: la primera frase no es una pregunta breve que se entiende sola; falta el conflicto, el mecanismo que
+responde la pregunta con una comparación cotidiana o el remate al final; o el verificador dice «no se sostiene».
+Para un objetivo de 70 s, usa como referencia 245 a 255 palabras (235 a 250 en español latino). Ajusta al encargo y a la voz.
 
 ## Puerta 3 · La voz (deja `V/voz/voz.wav` y `V/voz/palabras.json`)
 
@@ -80,16 +81,17 @@ Dice cuántas palabras, a qué ritmo y cuánto dura. `V/voz/palabras.json` es la
 
 - Lee `palabras.json` de arriba abajo: si una cifra o un nombre salió partido o raro, corrige el guion (escríbelo como
   suena) y vuelve a locutar.
-- **El vídeo nunca llega a 60 s** (su tope, `duracion_max` en `V/encargo.json`, es 59,5). `voz.py` lo hace cumplir: si la
-  voz se pasa por poco, la acelera lo justo sin cambiar el tono y lo dice; si se pasa más, **sale con error, no escribe
-  `voz.wav` ni `palabras.json`**, y dice cuántas palabras quitar: se quitan del guion (una frase de la escalada, casi
-  siempre) y se locuta otra vez. Si dura menos de 55 s, se añade una frase. No se toca la velocidad a mano.
+- **Usa `duracion_min`, `duracion_objetivo` y `duracion_max` de `V/encargo.json`** (60, 70 y 80 s por defecto en los
+  encargos nuevos). Los encargos anteriores conservan su tope. `voz.py` ajusta un exceso pequeño sin cambiar el tono.
+  Si se pasa más, **sale con error y no escribe `voz.wav` ni `palabras.json`**. Recorta las palabras que indica y repite.
+  Si queda por debajo del mínimo, añade un detalle que haga avanzar la historia. Deja margen para la cola de audio.
 - Si la herramienta tuvo que apretar más de x1,2 (lo dice), la voz va a sonar atropellada: quita una frase o prueba otra voz
   de la casa.
 - Volver a apretar (`--pps`, `--pausa-max`) no gasta crédito y **cambia todos los segundos, pero no los índices**; cambiar
   una letra de `guion.txt` vuelve a llamar a la voz. Por eso nada se ata a segundos escritos a mano.
 
-**No pasa si**: la duración no está entre 55 y 67 s, o el ritmo queda por debajo de 3,5 palabras por segundo.
+**No pasa si**: la duración prevista del vídeo queda fuera de los límites de su encargo, o el ritmo queda por debajo de
+3,5 palabras por segundo.
 
 ## Puerta 4 · El plan de planos (deja `V/planos.md`)
 
@@ -101,7 +103,7 @@ Con `motor/API.md` leído (sobre todo sus listas del § 14 y el catálogo del ki
 Reglas (biblia § 5):
 
 - **De 15 a 25 planos**, de 1,5 a 4,5 s cada uno; ninguno de más de 5 s. El gancho, de 2 a 4 s, y su primer fotograma ya
-  enseña el acto absurdo (no un plano general vacío).
+  enseña el detalle raro planteado por la pregunta.
 - **De 5 a 8 platós**; se vuelve a un plató cuando la historia vuelve a ese sitio. Al menos **dos cambios de luz** con sentido.
 - Cada plano enseña **lo que dice su frase**, con el objeto del chiste en el centro. Si una frase no se puede dibujar, se
   cambia la frase.

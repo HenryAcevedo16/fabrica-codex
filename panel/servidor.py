@@ -83,6 +83,9 @@ def voces() -> dict:
             d = {idi: (es if idi.startswith("es") else en) for idi in IDIOMAS}      # dos llamadas, no 57
         else:
             d = {idi: list((voz.VOCES.get(idi) or idiomas.voces_de(idi)).keys()) for idi in IDIOMAS}
+        if voz.clave("FISH_API_KEY", obligatoria=False):
+            d = {idi: ([n for n in lista if n.lower() != voz.FISH_RICO_NOMBRE.lower()] + [voz.FISH_RICO_NOMBRE]
+                       if idi.startswith("es") else lista) for idi, lista in d.items()}
         _VOCES = (time.time(), d)
         return d
     except Exception:
@@ -91,9 +94,10 @@ def voces() -> dict:
 
 def sonidos() -> str | None:
     """Lo que trae la biblioteca de sonido (sonidos/VERSION: «1023 temas · 8442 efectos · fecha»), o None si no está."""
-    v = RAIZ / "sonidos" / "VERSION"
+    carpeta = Path(os.environ.get("FABRICA_SONIDOS") or RAIZ / "sonidos")
+    v = carpeta / "VERSION"
     try:
-        partes = v.read_text(encoding="utf-8").split("·") if (RAIZ / "sonidos" / "sonido.db").is_file() else []
+        partes = v.read_text(encoding="utf-8").split("·") if (carpeta / "sonido.db").is_file() else []
     except OSError:
         partes = []
     texto = " · ".join(p.strip() for p in partes[:2])

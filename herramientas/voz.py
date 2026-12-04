@@ -2,7 +2,7 @@
 
     python voz.py <carpeta del vídeo> --idioma <acento> [--voz nombre|id] [--pps 3.7] [--pausa-max 0.18] [--rehacer]
                                      (los acentos: python idiomas.py; los de fuera de la casa usan su `locale` de Cartesia)
-                                      [--duracion-max 59.5]   el tope del vídeo; por defecto, el de su encargo.json (0: sin tope)
+                                      [--duracion-max 80]   el tope del vídeo; por defecto, el de su encargo.json (0: sin tope)
     python voz.py <carpeta del vídeo> --pps 3.8              solo volver a apretar (no gasta crédito)
     python voz.py voces [--idioma es-ES]                    las voces de la casa para cada idioma
     python voz.py voces-api es-ES                            las voces de tu cuenta de ElevenLabs/Fish (con su clave)
@@ -21,7 +21,7 @@ palabras, que Cartesia alarga). El formato de referencia va a 3,7 palabras por s
 segundo, y ese es el objetivo en los tres idiomas: las voces de la casa dan de 3,1 a 3,5 al natural en un guion entero, y
 con las pausas recortadas y un atempo de menos de x1,1 llegan.
 
-**El tope de duración** (el dueño, 19-11-2026: un vídeo nunca llega a 60 s, para poder publicarse en todas partes). Si el
+**El tope de duración** (80 s por defecto en los encargos nuevos). Si el
 vídeo tiene tope (`duracion_max` en su encargo.json, o `--duracion-max`) y la voz, al ritmo de la casa, se pasa por poco, se
 acelera lo justo para caber, hasta un 12 % más (de 3,7 a 4,1 palabras por segundo, lo más rápido de la referencia), con
 el mismo `atempo`: estira el tiempo sin tocar el tono, y en una sola pasada desde la voz de Cartesia, no sobre la ya
@@ -95,6 +95,12 @@ def proveedor() -> str:
 FISH_API = "https://api.fish.audio/v1"
 FISH_MODELO = os.environ.get("FISH_MODELO", "s2.1-pro")
 FISH_VOCES = {"defecto": os.environ.get("FISH_VOZ", "")}        # reference_id de la voz (de fish.audio); vacío: la de por defecto
+FISH_RICO_NOMBRE = "Rico anime puech"
+FISH_RICO_ID = "ad19d86e04b34fc0a6bfaddd78b35408"
+
+
+def _es_rico(voz: str | None) -> bool:
+    return (voz or "").strip().lower() in (FISH_RICO_NOMBRE.lower(), FISH_RICO_ID)
 
 
 # --- Las voces de la cuenta, por API (ElevenLabs y Fish): las que hablan el idioma primero ---
@@ -414,6 +420,8 @@ def _tope(video: Path) -> float | None:
 
 
 def _voz_de(idioma: str, pedida: str | None) -> tuple[str, str]:
+    if _es_rico(pedida):
+        return FISH_RICO_NOMBRE, FISH_RICO_ID
     if proveedor() in ("elevenlabs", "fish"):
         casa = voces_api(proveedor(), idioma) or (VOCES_EL if proveedor() == "elevenlabs" else {})
         if proveedor() == "fish":
@@ -489,10 +497,15 @@ def main() -> None:
     dvoz.mkdir(exist_ok=True)
     ficha_ruta = dvoz / "voz.json"
     ficha = json.loads(ficha_ruta.read_text(encoding="utf-8")) if ficha_ruta.exists() else {}
-    idioma = _arg("--idioma", ficha.get("idioma"))
+    encargo_ruta = video / "encargo.json"
+    encargo = json.loads(encargo_ruta.read_text(encoding="utf-8")) if encargo_ruta.exists() else {}
+    idioma = _arg("--idioma", ficha.get("idioma") or encargo.get("idioma"))
     if idioma not in idiomas.IDIOMAS:
         sys.exit("falta --idioma: uno de los de `python herramientas/idiomas.py`")
-    nombre, voz_id = _voz_de(idioma, _arg("--voz", ficha.get("voz_id")))
+    pedida = _arg("--voz", ficha.get("voz_id") or encargo.get("voz"))
+    if _es_rico(pedida):
+        os.environ["VOZ_PROVEEDOR"] = "fish"
+    nombre, voz_id = _voz_de(idioma, pedida)
     texto = " ".join(linea.strip() for linea in guion.read_text(encoding="utf-8").splitlines() if linea.strip())
     cruda, crudas = dvoz / "voz-cartesia.wav", dvoz / "palabras-cartesia.json"
     pedir = ("--rehacer" in sys.argv or not cruda.exists() or not crudas.exists() or ficha.get("voz_id") != voz_id

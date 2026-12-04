@@ -1,13 +1,13 @@
 # Fábrica de YouTube
 
 Shorts animados con IA mientras duermes. Escribes una idea (o eliges un nicho y te la propone), y la fábrica investiga la
-historia, escribe el guion, pone la voz, monta las escenas 3D, elige música y efectos y te deja el vídeo vertical de menos
-de 60 s listo para Shorts, TikTok y Reels, con su descripción y sus créditos.
+historia, escribe el guion, pone la voz, monta las escenas 3D, elige música y efectos y te deja el vídeo vertical de
+60 a 80 s, con 70 s como objetivo, listo para Shorts, TikTok y Reels, con su descripción y sus créditos.
 
 ## Windows
 
-Abre `instalar-windows.bat` para instalar las dependencias. Luego inicia sesión con `codex login` y abre
-`iniciar-windows.bat`. El panel se abre en `http://127.0.0.1:8421`. [Guía de Windows](LEEME-WINDOWS.md).
+Abre `instalar-windows.bat` para preparar los programas y el render local. La [guía de Windows](LEEME-WINDOWS.md)
+incluye la configuración de Codex y la voz, y la descarga por separado de la biblioteca de música y efectos.
 
 ## macOS
 

@@ -1057,7 +1057,7 @@ class Estados:
             ("descripcion", (v / "renders" / "descripcion.txt").is_file())) if ok}
         hojas = sorted((v / "renders" / "hojas").glob("*.jpg")) if (v / "renders" / "hojas").is_dir() else []
         r.update({
-            "encargo": {k: e.get(k) for k in ("idea", "nicho", "fuente_url", "idioma", "modelo", "voz", "duracion_max", "creado")},
+            "encargo": {k: e.get(k) for k in ("idea", "nicho", "fuente_url", "idioma", "modelo", "voz", "duracion_min", "duracion_max", "creado")},
             "guion": texto("guion.txt", 8000), "fuentes": fuentes[:14],
             "verificacion": m.group(0).strip("#*- ")[:300] if m else "",
             "voz_info": lee_json(v / "voz" / "voz.json", {}) or {}, "criticas": criticas,

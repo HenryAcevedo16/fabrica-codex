@@ -606,8 +606,10 @@ class Trabajos:
                 msg, tono = salida.strip().splitlines()[0][:300] if salida.strip() else "Voz grabada", "done"
             elif r.returncode == 3:
                 m = re.search(r"quita unas (\d+) palabras", salida)
-                msg = (f"El guion es largo para menos de 60 s: quita unas {m.group(1)} palabras y vuelve a grabar." if m
-                       else "El guion es demasiado largo para menos de 60 s: acórtalo.")
+                tope = e.get("duracion_max")
+                limite = f"{tope:g} s" if tope else "el tope del encargo"
+                msg = (f"El guion supera {limite}. Quita unas {m.group(1)} palabras y vuelve a grabar." if m
+                       else f"El guion supera {limite}. Acórtalo.")
                 tono = "warn"
             else:
                 msg, tono = "No se pudo grabar la voz: " + salida.strip()[-240:], "err"

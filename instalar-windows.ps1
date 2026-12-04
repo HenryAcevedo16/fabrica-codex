@@ -1,4 +1,4 @@
-param([switch]$ProbarRender)
+param([switch]$ProbarRender, [switch]$SoloComprobar)
 
 $ErrorActionPreference = "Stop"
 $env:HYPERFRAMES_NO_TELEMETRY = "1"
@@ -10,6 +10,7 @@ function Actualiza-Path {
         [Environment]::GetEnvironmentVariable("Path", "Machine")
         [Environment]::GetEnvironmentVariable("Path", "User")
         "$env:LOCALAPPDATA\Microsoft\WinGet\Links"
+        "$env:ProgramFiles\WinGet\Links"
         "$env:APPDATA\npm"
         $env:Path
     )
@@ -18,7 +19,7 @@ function Actualiza-Path {
 
 function Detecta-Python {
     $ErrorActionPreference = "Continue"
-    foreach ($nombre in @("py.exe", "python.exe")) {
+    foreach ($nombre in @("python.exe", "py.exe")) {
         $app = Get-Command $nombre -ErrorAction SilentlyContinue
         if (-not $app) { continue }
         $opciones = @()
@@ -40,20 +41,18 @@ function Tiene-Node {
 }
 
 function Tiene-FFmpeg {
-    [bool](Get-Command ffmpeg.exe -ErrorAction SilentlyContinue) -and
-        [bool](Get-Command ffprobe.exe -ErrorAction SilentlyContinue)
-}
-
-function Tiene-Chrome {
-    foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
-        if ($base -and (Test-Path -LiteralPath (Join-Path $base "Google\Chrome\Application\chrome.exe") -PathType Leaf)) {
-            return $true
-        }
+    $ErrorActionPreference = "Continue"
+    foreach ($nombre in @("ffmpeg.exe", "ffprobe.exe")) {
+        $app = Get-Command $nombre -ErrorAction SilentlyContinue
+        if (-not $app) { return $false }
+        & $app.Source -version 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { return $false }
     }
-    return $false
+    $true
 }
 
 function Instala-Paquete([string]$Id) {
+    if ($SoloComprobar) { throw "Falta $Id. Ejecuta instalar-windows.bat para instalarlo." }
     $winget = Get-Command winget.exe -ErrorAction SilentlyContinue
     if (-not $winget) {
         throw "Falta WinGet. Instala o actualiza el Instalador de aplicaciones de Microsoft Store y vuelve a ejecutar este archivo."
@@ -62,6 +61,14 @@ function Instala-Paquete([string]$Id) {
     & $winget.Source install --id $Id --exact --source winget
     if ($LASTEXITCODE -ne 0) { throw "WinGet no pudo instalar $Id (codigo $LASTEXITCODE)." }
     Actualiza-Path
+}
+
+function Agrega-PathNpm {
+    $ErrorActionPreference = "Continue"
+    $prefijo = & npm.cmd prefix --global 2>$null
+    if ($LASTEXITCODE -eq 0 -and $prefijo -and (($env:Path -split ";") -notcontains $prefijo)) {
+        $env:Path += ";$prefijo"
+    }
 }
 
 function Detecta-Codex {
@@ -74,6 +81,7 @@ function Detecta-Codex {
 
 Push-Location -LiteralPath $PSScriptRoot
 try {
+    if ($SoloComprobar -and $ProbarRender) { throw "Usa -SoloComprobar o -ProbarRender por separado." }
     Actualiza-Path
     $python = Detecta-Python
     if (-not $python) { Instala-Paquete "Python.Python.3.13"; $python = Detecta-Python }
@@ -82,17 +90,17 @@ try {
     if (-not (Tiene-Node)) { throw "Hace falta Node.js 22 o superior con npm y npx." }
     if (-not (Tiene-FFmpeg)) { Instala-Paquete "Gyan.FFmpeg" }
     if (-not (Tiene-FFmpeg)) { throw "FFmpeg y ffprobe tienen que estar disponibles en el PATH." }
-    if (-not (Tiene-Chrome)) { Instala-Paquete "Google.Chrome" }
-    if (-not (Tiene-Chrome)) { throw "No se encontro Google Chrome despues de instalarlo." }
+    Write-Host "Python, Node.js con npm/npx, FFmpeg y ffprobe disponibles."
 
+    Agrega-PathNpm
     $codex = Detecta-Codex
     if (-not $codex) {
+        if ($SoloComprobar) { throw "Falta Codex CLI. Ejecuta instalar-windows.bat para instalarlo." }
         Write-Host "Instalando Codex CLI..."
         & npm.cmd install --global --no-fund --no-audit '@openai/codex'
         if ($LASTEXITCODE -ne 0) { throw "npm no pudo instalar Codex CLI." }
-        $prefijo = & npm.cmd prefix --global
-        if ($LASTEXITCODE -eq 0 -and $prefijo) { $env:Path += ";$prefijo" }
         Actualiza-Path
+        Agrega-PathNpm
         $codex = Detecta-Codex
     }
     if (-not $codex) { throw "Codex se instalo, pero su comando no esta disponible." }
@@ -103,15 +111,39 @@ try {
         ForEach-Object { (Get-Content -LiteralPath $_ -Raw).Trim() } | Select-Object -Unique
     foreach ($version in $versiones) {
         if ($version -notmatch '^\d+\.\d+\.\d+([+-][\w.\-]+)?$') { throw "Version de HyperFrames no valida: $version" }
-        Write-Host "Preparando HyperFrames $version y su navegador..."
-        & npx.cmd --yes "hyperframes@$version" browser ensure
-        if ($LASTEXITCODE -ne 0) { throw "No se pudo preparar el navegador de HyperFrames $version." }
     }
+    if ($env:HYPERFRAMES_BROWSER_PATH -and -not (Test-Path -LiteralPath $env:HYPERFRAMES_BROWSER_PATH -PathType Leaf)) {
+        throw "HYPERFRAMES_BROWSER_PATH debe apuntar al ejecutable de Chrome o Edge."
+    }
+    if (-not $SoloComprobar) {
+        foreach ($version in $versiones) {
+            if ($env:HYPERFRAMES_BROWSER_PATH) {
+                Write-Host "Preparando HyperFrames $version con el navegador configurado..."
+                & npx.cmd --yes "hyperframes@$version" --version
+            } else {
+                Write-Host "Preparando HyperFrames $version y su navegador..."
+                & npx.cmd --yes "hyperframes@$version" browser ensure
+            }
+            if ($LASTEXITCODE -ne 0) { throw "No se pudo preparar HyperFrames $version. Revisa la salida de npm o la seccion de navegador en LEEME-WINDOWS.md." }
+        }
+    } else {
+        Write-Host "Comprobacion local de programas lista. HyperFrames $($versiones -join ', ') y el render se comprueban con -ProbarRender."
+    }
+
+    $sonidos = $env:FABRICA_SONIDOS
+    if (-not $sonidos) { $sonidos = Join-Path $PSScriptRoot "sonidos" }
+    if (@("sonido.db", "VERSION", "musica", "efectos") | Where-Object { -not (Test-Path -LiteralPath (Join-Path $sonidos $_)) }) {
+        Write-Warning "Para producir videos con musica y efectos, instala la biblioteca segun LEEME-WINDOWS.md."
+    } else {
+        Write-Host "Biblioteca de sonido detectada en $sonidos."
+    }
+
     if ($ProbarRender) {
         & $python herramientas/probar-render.py
         if ($LASTEXITCODE -ne 0) { throw "La prueba de render fallo. Revisa el mensaje anterior." }
     }
-    Write-Host "Requisitos listos. Si todavia no tienes sesion, ejecuta codex login. Abre iniciar-windows.bat para usar el panel."
+    Write-Host "Abre una terminal nueva. Si falta la sesion de Codex, ejecuta codex login."
+    Write-Host "Abre iniciar-windows.bat y configura un proveedor de voz en Ajustes > Cuentas."
 } catch {
     Write-Host "Instalacion incompleta: $($_.Exception.Message)" -ForegroundColor Red
     exit 1

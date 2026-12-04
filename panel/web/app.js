@@ -1456,22 +1456,26 @@ function htmlActividad(d) {
 }
 
 const PPS = 3.7;
-function medidor(texto, tope) {
+function medidor(texto, {duracion_min: minimo, duracion_max: tope = 59.5} = {}) {
   const palabras = (texto.trim().match(/\S+/g) || []).length;
   const s = palabras / PPS + 0.35;
-  const cls = s > tope + 4 ? "err" : s > tope ? "warn" : "ok";
-  const nota = s > tope + 4 ? `Sobran ≈ ${Math.ceil((s - tope) * PPS)} palabras` : s > tope ? "Se acelerará un poco" : "Cabe en 60 s";
+  const cls = tope && s > tope + 4 ? "err" : (tope && s > tope) || (minimo && s < minimo) ? "warn" : "ok";
+  const nota = cls === "err" ? `Sobran ≈ ${Math.ceil((s - tope) * PPS)} palabras`
+    : tope && s > tope ? `Estima más de ${dec(tope)} s`
+    : minimo && s < minimo ? `Estima menos de ${dec(minimo)} s`
+    : minimo && tope ? `Dentro de ${dec(minimo)}–${dec(tope)} s`
+    : tope ? `Cabe en ${dec(tope)} s` : "Sin tope de duración";
   return `<span><b>${palabras}</b> palabras</span><span>≈ <b>${dec(s)} s</b> de vídeo</span><span class="${cls}">${nota}</span>`;
 }
 function htmlGuion(d) {
-  const tope = d.encargo?.duracion_max || 59.5, vi = d.voz_info || {};
+  const vi = d.voz_info || {};
   const voces = S.ini.voces?.[d.idioma] || [];
   const ocupado = d.estado === "voz";
   const audio = d.archivos.voz ? `<audio class="audio" id="audioVoz" controls preload="none" src="${esc(d.archivos.voz)}?v=${encodeURIComponent(vi.duracion || "")}"></audio>` : "";
   if (!d.editable) return `<div class="guion-panel">${audio}<div class="desc guion-caja">${esc(d.guion)}</div></div>`;
   return `<div class="guion-panel guion-ed">${audio}
     <textarea class="entrada guion-caja" id="guionTxt" aria-label="Guion" ${ocupado ? "disabled" : ""}>${esc(d.guion)}</textarea>
-    <div class="guion-pie"><div class="medidor" id="medidor">${medidor(d.guion, tope)}</div>
+    <div class="guion-pie"><div class="medidor" id="medidor">${medidor(d.guion, d.encargo)}</div>
       <div class="vbotones">
         <select class="entrada" id="vozSel" ${ocupado ? "disabled" : ""}><option value="">Voz: ${esc(nombreVoz(vi.voz || voces[0]) || "automática")}</option>${voces.filter((v) => v !== vi.voz).map((v) => `<option value="${esc(v)}">Cambiar a ${esc(nombreVoz(v))}</option>`).join("")}</select>
         <button class="btn prim" id="grabar" ${ocupado ? "disabled" : ""} title="≈ ${usd((d.guion || "").length * (S.costes?.cartesia?.precio || 5) / Math.max(1, S.costes?.cartesia?.creditos || 100000), 3)} por toma">${ocupado ? `<span class="giro"></span>Grabando…` : `${ico("mic")}Guardar y regrabar voz`}</button>
@@ -1479,8 +1483,7 @@ function htmlGuion(d) {
 }
 function enchufaGuion(d) {
   const t = $("#guionTxt"); if (!t) return;
-  const tope = d.encargo?.duracion_max || 59.5;
-  t.oninput = () => { S.guionSucio = t.value.trim() !== d.guion.trim(); $("#medidor").innerHTML = medidor(t.value, tope); };
+  t.oninput = () => { S.guionSucio = t.value.trim() !== d.guion.trim(); $("#medidor").innerHTML = medidor(t.value, d.encargo); };
   $("#grabar").onclick = async () => {
     const b = $("#grabar");
     b.disabled = true; b.innerHTML = `<span class="giro"></span>Grabando…`;

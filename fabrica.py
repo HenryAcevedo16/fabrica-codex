@@ -1,6 +1,6 @@
 """Fábrica de shorts animados con Codex CLI.
 
-    python fabrica.py nuevo NOMBRE --idioma es-ES --idea "IDEA" [--modelo ID] [--voz ID]
+    python fabrica.py nuevo NOMBRE --idioma es-ES --idea "IDEA" [--modelo ID] [--voz ID] [--duracion 70] [--duracion-max 80]
     python fabrica.py producir NOMBRE [--hasta 8] [--max-min 300] [--tope-cupo 92]
     python fabrica.py lanzar NOMBRE [opciones de producir]
     python fabrica.py estado
@@ -15,6 +15,7 @@ espera el reinicio de la ventana o vuelve a intentar con espera progresiva.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -65,6 +66,15 @@ def nuevo() -> int:
     video = VIDEOS / nombre
     if (video / "encargo.json").exists():
         sys.exit(f"{video} ya existe")
+    try:
+        tope = float(_arg("--duracion-max", "80"))
+        if not math.isfinite(tope) or tope < 0:
+            raise ValueError
+        objetivo = int(_arg("--duracion", str(int(min(70, tope)) if tope else 70)))
+        if objetivo <= 0 or (tope and objetivo > tope):
+            raise ValueError
+    except (ValueError, IndexError):
+        sys.exit("Indica una duración objetivo positiva que quepa en el tope. Usa --duracion-max 0 para quitar el tope.")
     fuente = _arg("--fuente")
     texto_fuente = None
     if fuente and not re.match(r"https?://", fuente):
@@ -76,10 +86,8 @@ def nuevo() -> int:
         texto_fuente = f"fuente{ruta.suffix or '.txt'}"
     encargo = {"nombre": nombre, "idioma": idioma, "idioma_nombre": IDIOMAS[idioma], "nicho": _arg("--nicho") or "",
                "idea": _arg("--idea") or "", "fuente_url": fuente if fuente and not texto_fuente else "",
-               "fuente_fichero": texto_fuente or "", "duracion_objetivo": int(_arg("--duracion", "58") or 58),
-               # el tope: ningún vídeo llega a 60 s (el dueño, 19-11-2026), para poder publicarse en todas las plataformas.
-               # Lo hacen cumplir voz.py (acelera un poco o manda recortar), mezcla.py y el control de calidad. 0: sin tope.
-               "duracion_max": float(_arg("--duracion-max", "59.5") or 59.5),
+               "fuente_fichero": texto_fuente or "", "duracion_objetivo": objetivo,
+               "duracion_min": 60 if objetivo >= 60 else None, "duracion_max": tope,
                "voz": _arg("--voz") or "", "modelo": _arg("--modelo", MODELO) or MODELO,
                "creado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     encargo["modelo"] = sesion_codex.modelo_actual(encargo["modelo"])
@@ -140,11 +148,15 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         "",
         f"Tu encargo es el vídeo `{rel}/` (su `encargo.json`): un short de unos {e['duracion_objetivo']} s en {e['idioma_nombre']}"
         f" (`{e['idioma']}`), del nicho «{e['nicho'] or 'libre'}»."
-        + (f" **Nunca pasa de {e['duracion_max']:g} s**: se escribe para que quepa (unas {int((e['duracion_max'] - 2) * 3.7)} "
-           "palabras como mucho), y `voz.py` lo comprueba." if e.get("duracion_max") else "")
+        + (f" La duración final debe ser de al menos {e['duracion_min']:g} s." if e.get("duracion_min") else "")
+        + (f" **Nunca pasa de {e['duracion_max']:g} s**. Escribe para que quepa y compruébalo con `voz.py`."
+           if e.get("duracion_max") else "")
         + (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho.")
         + (f" La fuente de partida: {e['fuente_url']}." if e["fuente_url"] else "")
         + (f" La fuente de partida está en `{rel}/{e['fuente_fichero']}`." if e["fuente_fichero"] else ""),
+        "",
+        "Abre la narración con una pregunta breve sobre el detalle raro del caso. Muéstralo en el primer plano, "
+        "entra al caso en la segunda frase y responde la pregunta antes del remate.",
         "",
         "Carga la skill `short-animado` (`.agents/skills/short-animado/SKILL.md`), léela entera y síguela de principio a fin: "
         "investigar, guion, voz, plan de planos, platós, historia, fotos, sonido, previa, crítica, render final, mezcla y control "
@@ -176,6 +188,10 @@ def _carta_cambio(video: Path, cambio: str) -> str:
     Lo que manda: tocar lo mínimo y reutilizar todo lo demás, para que salga rápido y barato."""
     e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
     rel = video.relative_to(RAIZ).as_posix()
+    tope = e.get("duracion_max")
+    duracion = f" El máster no debe superar {tope:g} s." if tope else ""
+    if e.get("duracion_min"):
+        duracion += f" Respeta también el mínimo de {e['duracion_min']:g} s."
     return "\n".join([
         "Eres la fábrica de shorts animados. Nadie va a contestarte: decides tú.",
         "",
@@ -201,8 +217,9 @@ def _carta_cambio(video: Path, cambio: str) -> str:
         "sonido, planos que no cambian).",
         "",
         "No rehagas nada que no haga falta: ni la investigación, ni los platós que no cambian, ni previas, ni las tres críticas. "
-        f"Lo que el vídeo afirma tiene que seguir siendo verdad (`{rel}/investigacion.md`), y el vídeo sigue sin llegar a "
-        f"{e.get('duracion_max') or 59.5:g} s. Si el cambio que piden no se puede hacer o estropearía el vídeo, haz lo más "
+        f"Lo que el vídeo afirma tiene que seguir siendo verdad (`{rel}/investigacion.md`)."
+        + duracion
+        + " Si el cambio que piden no se puede hacer o estropearía el vídeo, haz lo más "
         "parecido que sí funcione y dilo en el informe.",
         "",
         f"Al acabar: el control de calidad (`herramientas/hoja.py qa`) sobre el máster nuevo, que queda en el mismo sitio "

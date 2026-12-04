@@ -7,7 +7,7 @@ repositorio).
 
 ## 1. El formato en cuatro líneas
 
-- Un short vertical de **55 a 59,5 s** (nunca 60: así se publica en todas las plataformas) que cuenta **una historia con un
+- Un short vertical de **60 a 80 s**, con **70 s como objetivo**, que cuenta **una historia con un
   mecanismo real escondido**: alguien hace algo que parece
   una tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
@@ -28,9 +28,7 @@ repositorio).
 
 - Los que mejor van duran de **58 a 67 s**. Los de 31 a 41 s (explicaciones sin historia) son, con diferencia, los que peor
   fueron.
-- **Aquí, por debajo de 60 s siempre**: a 64 s no hay garantía en todas las plataformas (Snapchat Spotlight, y YouTube con
-  una reclamación de Content ID de la música). No cuesta nada: la mitad de los de la referencia duran 60 s o menos y van
-  igual de bien.
+- Los números de la tabla describen la referencia. Para cada producción mandan el objetivo y los límites del encargo.
 - El vídeo **acaba en la última palabra**. La última frase es el remate; después no hay nada.
 - Cortes en seco, casi ninguno (0 o 1 por vídeo): la cámara viaja de una cosa a la siguiente.
 
@@ -53,35 +51,31 @@ haga), la ficción triste sin mecanismo real, y lo muy corto.
 
 ### 3.2 El gancho: la primera frase
 
-Una sola frase, de 8 a 16 palabras, que es un **hecho paradójico dicho sin preparación**. Empieza en el fotograma 1 y ya se
-está viendo. Los moldes, con ejemplos propios (no de la referencia):
+La primera frase de la voz es **una sola pregunta**, de unas **8 a 16 palabras**, sobre el detalle más raro y comprobable
+del caso. Se entiende por sí sola y lo que pregunta ya se ve desde el primer fotograma. La segunda frase entra al caso
+con una acción o un hecho concreto. El mecanismo responde la pregunta antes del remate.
 
-| Molde | En la referencia | Cómo es | Ejemplo |
-|---|---|---|---|
-| **Él hizo** | 11 de 31 · los dos mejores de todos | «Él» sin nombre + verbo de acción en pasado + objeto + detalle que lo vuelve absurdo | «Le vendió la Torre Eiffel a un chatarrero, y no era suya.» |
-| **Si tú** | 7 de 31 · en la media | «Si haces X, pasa Y», con Y inesperado | «Si silbas la nota exacta en un teléfono, la centralita te obedece.» |
-| **Un oficio hizo** | 5 de 31 · en la media | «Un herrero», «un científico», «un ladrón» + acto con consecuencias | «Un contable descubrió el fraude contando cuántos números empezaban por uno.» |
-| **Hicieron** | 2 de 31 · por encima | Un grupo hace algo raro a alguien o a algo | «Enterraron el tesoro del banco en mitad de la plaza, a la vista de todos.» |
-| **Es ilegal, pero** | 2 de 31 · muy por encima | Una prohibición y su contradicción a la vista | «Apostar es ilegal en ese país, y hay una sala de juego en casi cada calle.» |
-| **Mira** | 2 de 31 · por debajo | Señala algo que se ve y promete un truco | «Mira estos dos billetes: uno es falso y se nota sin tocarlo.» |
-| **Una pregunta** | 1 de 31 · el peor | «¿Cómo sabe…?» | No se usa. |
+| Molde | Qué promete | Ejemplo de redacción |
+|---|---|---|
+| **¿Por qué…?** | La causa de una decisión aparentemente absurda | «¿Por qué bajaron botes del Titanic con asientos todavía vacíos?» |
+| **¿Cómo…?** | La explicación de un resultado que parece imposible | «¿Cómo se vende una torre que ni siquiera es tuya?» |
+| **¿Qué pasó cuando…?** | La consecuencia de una decisión arriesgada | «¿Qué pasó cuando un corredor apostó a que llegaría último?» |
 
-Si tienes tu propio estudio de ganchos, va en `referencias/ganchos.md`.
+Evita «¿Sabías que…?», «Hoy te cuento» y las preguntas genéricas. Un nombre conocido puede situar al espectador.
+El detalle raro debe entenderse incluso si el espectador oye ese nombre por primera vez.
 
-Reglas del gancho: nada de preguntas («¿Sabías que…?», «¿Cómo…?»), nada de «Hoy te cuento», ningún nombre propio que haya
-que conocer, ninguna fecha delante. Y lo que promete se cumple antes de que acabe el vídeo.
-
-### 3.3 La estructura, frase a frase (para unos 58 s y 210 palabras)
+### 3.3 La estructura, frase a frase (objetivo de 70 s)
 
 | Tramo | Segundos | Qué pasa | Marcas habituales |
 |---|---|---|---|
-| Gancho | 0 a 4 | El acto absurdo | — |
-| Situación | 4 a 12 | Quién, dónde, qué se juega; presente, detalles concretos | **«Verás,»** («You see,») abre aquí en 14 de 31 |
-| La burla | 12 a 20 | Alguien se ríe o le grita, **con una frase dicha en personaje** | Una pregunta con chiste: «¿Estamos luchando o rallando queso?» |
-| Escalada | 20 a 40 | De 3 a 5 golpes, cada uno un poco más grande; el rival hace lo sensato y va ganando; pasa el tiempo | «Pero se pone más raro», «Entonces», «Mientras tanto» |
-| La pregunta | 38 a 44 | Un hueco abierto, una sola vez | «Espera, ¿qué?», «¿Y qué hay ahí dentro?», «¿Cómo es posible?» |
-| El mecanismo | 44 a 56 | La explicación real, con una comparación cotidiana | «Verás,» o «Pues» + «¿Alguna vez has soplado un plato de sopa?» |
-| Remate | 56 a 60 | La consecuencia irónica, corta, y fin | Acaba en la palabra que la remata |
+| Gancho | 0 a 4 | Pregunta y detalle raro a la vista | — |
+| Situación | 4 a 14 | Quién, dónde y qué se juega, con detalles concretos | La segunda frase ya entra al caso |
+| La burla | 14 a 23 | Reacción o contraste, con una frase en personaje si encaja | Una reacción breve que avanza la historia |
+| Escalada | 23 a 50 | De 3 a 5 golpes, cada uno un poco más grande | «Pero», «Entonces», «Mientras tanto» |
+| El mecanismo | 50 a 65 | Responde la pregunta inicial con una explicación real y una comparación cotidiana | «Resulta que…» |
+| Remate | 65 a 70 | La consecuencia irónica, corta, y fin | Acaba en la palabra que la remata |
+
+Para acercarte a 80 s, da espacio a la escalada o a la explicación cuando haya algo nuevo que mostrar. Mantén breve el gancho.
 
 Dos modos: **historia** (tercera persona, «él», presente; el de casi todos los mejores) e **imagina** («Imagina que estás…»,
 segunda persona; va bien para leyes raras y experimentos mentales).
@@ -93,7 +87,7 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 
 - **Hablado, no escrito.** Frases que se dicen de un tirón, contracciones y coloquialismos del idioma, ninguna subordinada
   que obligue a volver atrás. Una idea por frase.
-- **Presente** para contar (el gancho va en pasado; lo demás, casi todo en presente). En español, pretérito simple, no
+- **Presente** para contar. El tiempo de la pregunta depende del caso. En español, usa el pretérito simple, no
   compuesto.
 - **Concreto**: 82 agujeros, 39 pies, 15 minutos, «un traje blanco», «una silla de playa». Una cifra exacta hace creíble lo
   absurdo. De una a tres cifras por vídeo, no más.
@@ -111,12 +105,10 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 
 3,7 palabras por segundo, en inglés y en español. Las voces de la casa dan de 3,1 a 3,5 al natural en un guion entero; la
 herramienta de voz recorta las pausas y las aprieta lo que falte (menos de x1,1, no se nota) hasta 3,7.
-Para 57-59 s: **de 200 a 215 palabras** (contadas con una orden, `wc -w`, nunca a ojo). Menos de 185 se queda en un vídeo
-corto; con más de 220 la voz se pasa de 59,5 s. Ninguna pausa de más de 0,2 s. En español de Latinoamérica la voz va más
-despacio (2,6 a 2,9 al natural) y hay que apretarla más (hasta x1,2): mejor quedarse en **195 a 210 palabras** y evitar las
-frases cargadas de cifras largas.
+Para 70 s, empieza con **245 a 255 palabras**, o **235 a 250** en español latino, y cuéntalas con una orden. Ajusta esa
+referencia al objetivo del encargo y a la voz elegida. Ninguna pausa de más de 0,2 s. Evita las frases cargadas de cifras largas.
 
-**El tope es de 59,5 s y lo hace cumplir la herramienta de voz.** Si la voz se pasa por poco, la acelera lo justo (hasta un
+**El tope lo fija el encargo y la herramienta de voz lo comprueba.** Si la voz se pasa por poco, la acelera lo justo (hasta un
 12 % más, sin cambiar el tono: unos 4,1 palabras por segundo, lo más rápido de la referencia); si se pasa más, no escribe la
 voz y dice cuántas palabras quitar. La aceleración es la red, no el plan: el guion se escribe para que quepa.
 
@@ -129,7 +121,7 @@ voz y dice cuántas palabras quitar. La aceleración es la red, no el plan: el g
 - **Los demás idiomas y acentos** (desde el 20-11-2026, todos los de `herramientas/idiomas.py`): se escribe como lo diría un
   narrador nativo de ese país, en su registro coloquial y con sus palabras de todos los días, nunca traducido. Las reglas de
   arriba (el gancho, la estructura, el ritmo) valen igual; lo que no vale es el número de palabras, porque cada idioma cabe
-  distinto en 58 s: manda el tiempo de la voz (`voz.py` dice si sobra), no las 210 palabras.
+  distinto en el mismo tiempo. Manda la duración medida por `voz.py`.
 - No se traduce un guion de un idioma a otro: se vuelve a escribir, con sus chistes y sus comparaciones (los pies son metros,
   los dólares son lo que toque).
 
@@ -144,7 +136,7 @@ Entra una de tres cosas: una **idea suelta**, un **enlace** (Wikipedia, un artí
 3. **Elegir el mecanismo y su comparación cotidiana** (la sopa, el columpio, el móvil que se cae de la mesa, el ascensor).
 4. **Decidir qué se dramatiza**: quién se ríe, qué hace el rival, cuál es el remate. Lo inventado tiene que ser verosímil y no
    contradecir lo comprobado.
-5. **Escribir tres ganchos** de moldes distintos y quedarse con el que más promete con menos palabras.
+5. **Escribir tres ganchos en forma de pregunta** y quedarse con el que mejor promete un detalle concreto.
 6. **Escribir el guion** con la tabla del 3.3, contar las palabras y leerlo en voz alta (mentalmente) buscando dónde se traba.
 
 Por nicho, dónde suele estar la historia:
@@ -204,10 +196,10 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 
 ## 7. Antes de dar un vídeo por bueno
 
-- [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
+- [ ] La primera frase es una pregunta concreta, se entiende sola y su detalle raro se ve desde el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
-- [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica); el vídeo dura de 55 a 59,5 s y acaba en la última palabra.
-- [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate.
+- [ ] El máster cumple el rango del encargo (60 a 80 s por defecto) y acaba en la última palabra.
+- [ ] Hay conflicto, el mecanismo responde la pregunta con una comparación cotidiana y hay remate.
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] Cada frase tiene su imagen, y cada cosa que pasa, su efecto de sonido.
 - [ ] Los subtítulos dicen lo que dice la voz, palabra por palabra.
