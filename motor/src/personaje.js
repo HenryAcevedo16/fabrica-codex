@@ -755,6 +755,16 @@ function dibTorso(ctx, A, S, atras) {
   ctx.save();
   ctx.beginPath(); cerrada(ctx, int); ctx.clip();
   dibRopa(ctx, A, S, atras);
+  // Sombra de costado y bajo la barbilla. El recorte conserva las franjas, el cinturón y la silueta.
+  ctx.fillStyle = 'rgba(36,28,67,0.18)';
+  ctx.beginPath();
+  ctx.moveTo(-ta, -tb);
+  ctx.lineTo(0.48 * ta, -tb);
+  ctx.quadraticCurveTo(-0.2 * ta, -0.48 * tb, -0.5 * ta, -0.42 * tb);
+  ctx.quadraticCurveTo(-0.52 * ta, 0.44 * tb, -0.16 * ta, tb);
+  ctx.lineTo(-ta, tb);
+  ctx.closePath(); ctx.fill();
+  curva(ctx, ta * 0.57, -tb * 0.28, ta * 0.76, 0, ta * 0.65, tb * 0.29, G3, 'rgba(255,247,226,0.19)');
   ctx.restore();
   ctx.restore();
 }
@@ -1648,7 +1658,16 @@ function dibCara(ctx, A, E, S) {
 function dibCabeza(ctx, A, E, S, atras) {
   ctx.save();
   ctx.translate(S.cab.x, S.cab.y); ctx.rotate(S.cab.rot);
-  anillo(ctx, contorno(CA, CB, N_SUP, N_INF, HUEVO, S.asim, 44), G, 0.3, 75 * RAD, A.tinta, A.piel);
+  const interior = anillo(ctx, contorno(CA, CB, N_SUP, N_INF, HUEVO, S.asim, 44), G, 0.3, 75 * RAD, A.tinta, A.piel);
+  ctx.save();
+  ctx.beginPath(); cerrada(ctx, interior); ctx.clip();
+  ctx.fillStyle = mezcla(A.piel, '#69618e', 0.18);
+  ctx.beginPath();
+  ctx.moveTo(-CA, -CB); ctx.lineTo(-0.57 * CA, -CB);
+  ctx.bezierCurveTo(-0.93 * CA, -0.15 * CB, -0.57 * CA, 0.83 * CB, 0.64 * CA, 0.72 * CB);
+  ctx.quadraticCurveTo(0.9 * CA, 0.7 * CB, CA, 0.48 * CB);
+  ctx.lineTo(CA, CB); ctx.lineTo(-CA, CB); ctx.closePath(); ctx.fill();
+  ctx.restore();
   if (A.pelo) dibPelo(ctx, A, S, atras);
   if (A.sombrero) dibSombrero(ctx, A, S, atras);
   if (!atras) dibCara(ctx, A, E, S);

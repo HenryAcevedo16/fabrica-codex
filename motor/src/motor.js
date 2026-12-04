@@ -259,9 +259,13 @@ class Corto {
       else { const s = this._sujeto(pl, plato, objetivo, t); _f.set(s.pos[0], s.pos[1] + s.altura * 0.6, s.pos[2]); }
       return { dist: Math.max(0.3, _f.sub(cam.position).dot(_adelante)), px };
     };
-    let fc = focoDe(pl.camara[pose.i]);
-    if (pose.e < 1 && pose.i > 0) { const fa = focoDe(pl.camara[pose.i - 1]); fc = { dist: fa.dist + (fc.dist - fa.dist) * pose.e, px: fa.px + (fc.px - fa.px) * pose.e }; }
-    const foco = fc.dist, desenfoque = fc.px;
+    const focoEnPose = (p) => {
+      const actual = focoDe(pl.camara[p.i]);
+      if (!p.anterior) return actual;
+      const previo = focoEnPose(p.anterior);
+      return { dist: previo.dist + (actual.dist - previo.dist) * p.e, px: previo.px + (actual.px - previo.px) * p.e };
+    };
+    const { dist: foco, px: desenfoque } = focoEnPose(pose);
     this.tuberia.pintar(destino, { escena: plato.escena, camara: cam, foco, desenfoque, grado: { ...luz.grado, ...(this.def.grado || {}), ...(pl.grado || {}) } });
   }
 

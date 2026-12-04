@@ -154,7 +154,7 @@ En cada plano, los actores que salen y lo que hacen:
 actores: {
   rey: { en: 'rey', mira: 'der', pose: 'jarras', expresion: 'orgulloso', objeto: null, habla: ['p17', 'p22f'],
          acciones: [
-           { t: 'p8',  pose: 'senalar', expresion: 'codicia', mira: 'izq' },   // cambia en seco (con un pequeño bote)
+           { t: 'p8',  pose: 'senalar', durPose: 0.32, expresion: 'codicia', mira: 'izq' },
            { t: 'p12', anda: [3, 0, 2], dur: 1.2 },                            // camina hasta ahí (o `vel` en m/s); mira hacia donde va
            { t: 'p15', salta: 0.5 }, { t: 'p16', agacha: true }, { t: 'p18', agacha: false },
            { t: 'p20', cae: true, expresion: 'mareado' }, { t: 'p24', levanta: true },
@@ -171,6 +171,10 @@ actores: {
 - `acciones` (cada una con su `t`): `expresion`, `pose`, `mira`, `gira: true` (media vuelta), `objeto`, `mano`, `espaldas`,
   `visible`, `cara`, `miraA`, `escala`, `inclinacion`, `en` (lo coloca de golpe), `anda` (+ `dur` o `vel`; corre si va rápido),
   `salta: altura` (+ `dur`), `agacha: true | false`, `cae: true | 'atras'`, `levanta: true`, `tiembla: true` (+ `dur`), `bote: true`.
+- `durPose` marca cuánto tarda un gesto de brazos en llegar a su pose, en segundos. Con `0` llega de golpe. Para una acción
+  importante, marca una preparación, el gesto y su recogida. Deja que cada gesto llegue antes de iniciar el siguiente.
+- `anda` acelera y frena en los extremos; `mov: 'lineal'` mantiene un avance constante. Si un destino cambia en mitad del
+  trayecto, el actor parte de donde está y conserva la fase de la zancada. `en` sigue sirviendo para colocarlo de golpe.
 - Parpadean solos, respiran, andan con los pies plantados y balanceo, reciben la luz y la sombra arrojada del plató y echan
   sombra y sombra de contacto. No hay perfil ni espalda girada: para sentar a alguien ante un ordenador, pon la mesa de lado
   (`gira: -90`) y al personaje junto a ella mirando hacia la pantalla con `pose: 'teclear'`.
@@ -180,6 +184,7 @@ actores: {
 `camara` es una clave o una lista. La primera es la pose inicial; cada una de las siguientes lleva `t` = cuándo EMPIEZA el
 movimiento hacia ella, `dur` (0,3 s) y `mov`: `'rafaga'` (por defecto: lo más rápido al empezar y frena en 9 fotogramas),
 `'suave'`, `'lineal'` o `'corte'` (salta: para cambios de eje dentro del plano).
+Si una clave llega antes de que acabe la anterior, la cámara y el foco parten del encuadre alcanzado en ese instante.
 
 ```js
 camara: [
@@ -521,7 +526,7 @@ Cada línea: **nombre** — qué es y cómo va colocada · `opciones con su valo
 - **arbol** — Árbol de dibujos (5 m por defecto). `tipo`: "redondo" (copa de bolas), "pino" (conos) o "palmera". `semilla` cambia la copa; `frutos`: color de los frutos o null. · `alto: 5, tipo: "redondo", color: "#4faa3c", tronco: "#8a5a33", semilla: 1, frutos: null`
 - **arbusto** — Arbusto redondo de bolas (1,1 m de alto, 1,6 de ancho). `flores`: color de las florecillas o null. · `alto: 1.1, color: "#4c9f3e", flores: null, semilla: 1`
 - **cactus** — Cactus de desierto con dos brazos (2,2 m). `flor` pone una flor arriba. · `alto: 2.2, color: "#4f9d57", flor: true`
-- **camino** — Banda de camino pegada al suelo: `largo` hacia el fondo (eje Z; gíralo 90 para cruzar el plano) por `ancho`. `textura`: "tierra", "adoquin", "hormigon", "baldosa", "tablones"... · `largo: 30, ancho: 3, textura: "tierra", color: null`
+- **camino** — Banda de camino pegada al suelo: `largo` hacia el fondo (eje Z; gíralo 90 para cruzar el plano) por `ancho`. `textura` admite un nombre o una ficha como `{ tipo: 'adoquin', junta: '#857e77', metros: 1.7 }`. · `largo: 30, ancho: 3, textura: "tierra", color: null`
 - **charco** — Charco o charca de agua (óvalo de `ancho`×`fondo` m) pegado al suelo, con su borde de barro. · `ancho: 2.2, fondo: 1.4, color: "#4a9fe0", borde: "#8a6a45"`
 - **colina** — Montículo suave de hierba que se apoya en el suelo (`radio` 8 m, `alto` 2,5). Va sin tinta (como el terreno): no lleva línea ni contra el suelo ni contra el cielo. · `radio: 8, alto: 2.5, color: "#58a83a", fondo: 1`
 - **enredadera** — Hiedra que trepa por una pared (`ancho`×`alto` m): trasera en z=0, nace en el suelo. `semilla` cambia el dibujo. · `ancho: 2, alto: 3, color: "#3f8f3a", semilla: 1`

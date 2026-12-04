@@ -9,6 +9,7 @@ const NIVELES = [0.5, 1, 2];                         // px de textura por unidad
 const CON_TIEMPO = new Set(['saludar', 'teclear', 'celebrar', 'frotar', 'rascar', 'llorando', 'mareado', 'dormido', 'nervioso', 'antorcha', 'bandera']);
 const _v = new THREE.Vector3();
 const red = (x, n = 100) => Math.round(x * n) / n;
+const SILABAS = [0.9, 0.35, 0.65, 1, 0.3, 0.75];
 
 export class Actor {
   constructor(nombre, def = {}) {
@@ -67,7 +68,7 @@ export class Actor {
     return {
       expresion: e.expresion, boca: red(e.boca, 20), parpadeo: e.parpadeo, mira: [red(e.cara[0], 20), red(e.cara[1], 20)],
       pose: e.pose, poseDe: e.poseK < 1 ? e.poseDe : null, poseK: red(e.poseK, 20),
-      t: conT ? Math.floor(e.t * 15 + 1e-4) / 15 : 0, anda: red(e.anda, 10), paso: red(e.paso, 24), agachado: red(e.agachado, 20),
+      t: conT ? e.t : 0, anda: red(e.anda, 24), paso: red(e.paso, 60), agachado: red(e.agachado, 20),
       inclinacion: red(e.inclinacion, 2), espaldas: !!e.espaldas, objeto: e.objeto || null, mano: e.mano || 'der', colorObjeto: e.colorObjeto || null,
     };
   }
@@ -118,6 +119,21 @@ export class Actor {
 // ---------------------------------------------------------------------------------------------------------------------
 const LADO = { der: 1, izq: -1, derecha: 1, izquierda: -1 };
 
+// Integra una velocidad que sube y baja al principio y al final, con un tramo central a ritmo constante.
+function avanceAndar(andar, t) {
+  const k = andar.dur > 0 ? limita((t - andar.t) / andar.dur) : 1;
+  const borde = Math.min(0.25, 0.14 / andar.dur);
+  if (andar.lineal || k === 0 || k === 1 || borde === 0) return k;
+  if (k < borde) return (k * k) / (2 * borde * (1 - borde));
+  if (k > 1 - borde) return 1 - (1 - k) ** 2 / (2 * borde * (1 - borde));
+  return (k - borde / 2) / (1 - borde);
+}
+
+function balanceoAndar(andar, t) {
+  const inicio = mezcla(andar.balanceo, 1, escalon(0, 0.12, t - andar.t));
+  return Math.min(inicio, escalon(andar.dur, andar.dur - 0.12, t - andar.t));
+}
+
 /**
  * Prepara la ficha de un actor en un plano: tiempos ya absolutos (segundos), posiciones ya resueltas.
  * `T(x)` convierte un tiempo de la historia a segundos y `P(x)` una posición o marca a [x,y,z].
@@ -143,30 +159,40 @@ export function evaluarActor(f, t, ctx) {
   const actor = ctx.actor, alt = actor.altura;
   const s = {
     pos: f.en.slice(), lado: LADO[f.mira] ?? (typeof f.mira === 'number' ? Math.sign(f.mira) || 1 : 1), ladoDe: 0, tLado: -99,
-    expresion: f.expresion || 'neutro', tExp: -99, pose: f.pose || 'abajo', poseDe: null, tPose: -99,
+    expresion: f.expresion || 'neutro', tExp: -99, pose: f.pose || 'abajo', poseDe: null, tPose: -99, durPose: null,
     objeto: f.objeto ?? null, mano: f.mano || 'der', colorObjeto: f.colorObjeto || null, espaldas: !!f.espaldas,
     agacha: f.agachado ? 1 : 0, agachaDe: f.agachado ? 1 : 0, tAgacha: -99, cara: f.cara ? f.cara.slice() : [0.15, 0], miraA: f.miraA || null,
     visible: f.visible !== false, escala: f.escala ?? 1, escalaDe: f.escala ?? 1, tEscala: -99,
-    andando: 0, recorrido: 0, salto: 0, estiraX: 1, estiraY: 1, rotZ: 0, tiembla: 0, inclina: f.inclinacion || 0,
+    salto: 0, estiraX: 1, estiraY: 1, rotZ: 0, tiembla: 0, inclina: f.inclinacion || 0,
   };
+  let andar = null;
   for (const a of f.acciones) {
     if (a.t > t) break;
     const dt = t - a.t;
-    if (a.en) s.pos = a.en.slice();
+    if (a.en) { s.pos = a.en.slice(); andar = null; }
     if (a.mira !== undefined || a.gira) {
       const nuevo = a.gira ? -s.lado : (LADO[a.mira] ?? s.lado);
       if (nuevo !== s.lado) { s.ladoDe = s.lado; s.lado = nuevo; s.tLado = a.t; }
     }
     if (a.anda) {
+      let fase = 0, balanceo = 0;
+      if (andar) {
+        const k = avanceAndar(andar, a.t);
+        s.pos = andar.de.map((coord, i) => mezcla(coord, andar.a[i], k));
+        if (k < 1 && andar.dist > 0) {
+          fase = andar.fase + andar.ciclos * k;
+          balanceo = balanceoAndar(andar, a.t);
+        }
+      }
       const de = s.pos, a2 = a.anda, dist = Math.hypot(a2[0] - de[0], a2[1] - de[1], a2[2] - de[2]);
       const dur = a.dur ?? Math.max(0.2, dist / (a.vel ?? 1.5 * (alt / 1.7)));
-      const k = limita(dt / dur);
+      const corre = dist / dur > 3 * (alt / 1.7);
+      const zancada = (corre ? 1 : 0.72) * (alt / 1.7);
       if (a.mira === undefined && Math.abs(a2[0] - de[0]) > 0.05) { const nuevo = Math.sign(a2[0] - de[0]); if (nuevo !== s.lado) { s.ladoDe = s.lado; s.lado = nuevo; s.tLado = a.t; } }
-      s.pos = [mezcla(de[0], a2[0], k), mezcla(de[1], a2[1], k), mezcla(de[2], a2[2], k)];
-      if (k < 1) { s.andando = Math.min(escalon(0, 0.12, dt), escalon(dur, dur - 0.12, dt)); s.recorrido = dist * k; s.corre = (dist / dur) > 3 * (alt / 1.7); }
+      andar = { de, a: a2, t: a.t, dist, dur, fase, ciclos: dist / (zancada * 2), balanceo, corre, lineal: a.mov === 'lineal' };
     }
     if (a.expresion && a.expresion !== s.expresion) { s.expresion = a.expresion; s.tExp = a.t; }
-    if (a.pose && a.pose !== s.pose) { s.poseDe = s.pose; s.pose = a.pose; s.tPose = a.t; }
+    if (a.pose && a.pose !== s.pose) { s.poseDe = s.pose; s.pose = a.pose; s.tPose = a.t; s.durPose = a.durPose ?? null; }
     if (a.objeto !== undefined) s.objeto = a.objeto;
     if (a.mano) s.mano = a.mano;
     if (a.espaldas !== undefined) s.espaldas = !!a.espaldas;
@@ -179,7 +205,7 @@ export function evaluarActor(f, t, ctx) {
     if (a.salta) {
       const dur = a.dur ?? 0.5, k = dt / dur;
       if (k < 1) { s.salto = 4 * a.salta * k * (1 - k); const e = Math.sin(k * Math.PI); s.estiraY *= 1 + 0.1 * e; s.estiraX *= 1 - 0.07 * e; }
-      else if (k < 1.3) { const q = (k - 1) / 0.3; s.estiraY *= 1 - 0.12 * (1 - q); s.estiraX *= 1 + 0.1 * (1 - q); }
+      else if (k < 1.3) { const q = (k - 1) / 0.3; const e = Math.sin(Math.PI * q); s.estiraY *= 1 - 0.12 * e; s.estiraX *= 1 + 0.1 * e; }
     }
     if (a.cae) { const k = limita(dt / 0.42); const dir = a.cae === 'atras' ? 1 : -1; s.rotZ = dir * s.lado * (Math.PI / 2) * CURVAS.rebote(k) * 0.97; s.caido = true; }
     if (a.levanta) { const k = limita(dt / 0.35); s.rotZ *= 1 - CURVAS.suave(k); s.caido = k < 1; }
@@ -187,12 +213,14 @@ export function evaluarActor(f, t, ctx) {
     if (a.bote) { const k = dt / 0.3; if (k < 1) { const e = Math.sin(k * Math.PI); s.estiraY *= 1 + 0.12 * e * (a.bote === true ? 1 : a.bote); s.estiraX *= 1 - 0.06 * e; } }
   }
   // derivados
+  const durPose = s.durPose ?? 0.2;
+  const curvaPose = s.durPose === null ? CURVAS.sale : CURVAS.suave;
   const e = {
-    pos: s.pos, expresion: s.expresion, pose: s.pose, poseDe: s.poseDe, poseK: CURVAS.sale(limita((t - s.tPose) / 0.2)),
+    pos: s.pos, expresion: s.expresion, pose: s.pose, poseDe: s.poseDe, poseK: durPose > 0 ? curvaPose(limita((t - s.tPose) / durPose)) : 1,
     objeto: s.objeto, mano: s.mano, colorObjeto: s.colorObjeto, espaldas: s.espaldas, visible: s.visible, cara: s.cara, miraA: s.miraA,
     agachado: mezcla(s.agachaDe, s.agacha, CURVAS.sale(limita((t - s.tAgacha) / 0.18))),
     escala: mezcla(s.escalaDe, s.escala, CURVAS.rebote(limita((t - s.tEscala) / 0.25))),
-    salto: s.salto, estiraX: s.estiraX, estiraY: s.estiraY, rotZ: s.rotZ, t, anda: s.andando, paso: 0, inclinacion: s.inclina, ladoFinal: s.lado,
+    salto: s.salto, estiraX: s.estiraX, estiraY: s.estiraY, rotZ: s.rotZ, t, anda: 0, paso: 0, inclinacion: s.inclina, ladoFinal: s.lado,
   };
   // media vuelta: la tarjeta se estrecha y se abre del otro lado
   const kv = limita((t - s.tLado) / 0.2);
@@ -205,21 +233,29 @@ export function evaluarActor(f, t, ctx) {
   const fase = ruido1(actor.semilla) * 6.28;
   e.estiraY *= 1 + 0.006 * Math.sin((t / 2.7) * 6.283 + fase);
   // andar: pies plantados (un ciclo cada dos zancadas), balanceo y un poco de inclinación
-  if (s.andando > 0) {
-    const zancada = (s.corre ? 1.0 : 0.72) * (alt / 1.7);
-    e.paso = (s.recorrido / (zancada * 2)) % 1;
-    e.salto += Math.abs(Math.sin(e.paso * 2 * Math.PI)) * 0.035 * alt * s.andando;
-    e.inclinacion += (s.corre ? 9 : 4) * s.andando;
+  if (andar) {
+    const k = avanceAndar(andar, t);
+    e.pos = andar.de.map((coord, i) => mezcla(coord, andar.a[i], k));
+    if (k < 1 && andar.dist > 0) {
+      e.anda = balanceoAndar(andar, t);
+      e.paso = (andar.fase + andar.ciclos * k) % 1;
+      e.salto += Math.abs(Math.sin(e.paso * 2 * Math.PI)) * 0.035 * alt * e.anda;
+      e.inclinacion += (andar.corre ? 9 : 4) * e.anda;
+    }
   }
   if (s.rotZ) e.salto += Math.abs(Math.sin(s.rotZ)) * 0.17 * alt;   // tumbado: descansa sobre el suelo, no medio enterrado
-  if (s.tiembla) { e.pos = [s.pos[0] + (ruido1(Math.floor(t * 30 + 1e-4), 7) - 0.5) * 0.035 * s.tiembla, s.pos[1], s.pos[2]]; }
+  if (s.tiembla) { e.pos = [e.pos[0] + (ruido1(Math.floor(t * 30 + 1e-4), 7) - 0.5) * 0.035 * s.tiembla, e.pos[1], e.pos[2]]; }
   // hablar
   e.boca = 0;
   let habla = f.habla;
   if (habla === true) habla = [[ctx.t0, ctx.t1 ?? 1e9]];
   if (habla && habla.length) for (const [a, b] of habla) if (t >= a && t <= b) {
     const w = ctx.palabraEn ? ctx.palabraEn(t) : true;
-    if (w) { const n = Math.floor(t * 12 + 1e-4); e.boca = [0.9, 0.35, 0.65, 1, 0.3, 0.75][(n * 7 + actor.semilla) % 6]; }
+    if (w) {
+      const fase = t * 12, n = Math.floor(fase), i = (n + actor.semilla) % SILABAS.length;
+      const entrada = escalon(a, a + 0.04, t), salida = escalon(b, b - 0.04, t);
+      e.boca = mezcla(SILABAS[i], SILABAS[(i + 1) % SILABAS.length], escalon(0, 1, fase - n)) * Math.min(entrada, salida);
+    }
   }
   e.parpadeo = actor.parpadeo(t);
   return e;

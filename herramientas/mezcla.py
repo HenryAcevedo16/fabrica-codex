@@ -13,8 +13,8 @@ el vídeo (todo es opcional; sin él, sale la voz sola):
      "efectos": [{"archivo": "audio/whoosh.mp3", "t": 3.21, "db": -4},
                  {"archivo": "audio/golpe.mp3", "palabra": 37, "antes": 0.05, "db": 0, "recorta": 1.2}]}
 
-`db` es un retoque sobre el nivel de la casa (la música va unos 11 dB por debajo de la voz y se agacha un poco más cuando la
-voz habla). **Los efectos se igualan por lo fuerte que suenan**, no por su pico: su momento más fuerte (la sonoridad en
+`db` es un retoque sobre el nivel de la casa (la música parte unos 11 dB por debajo de la voz y se atenúa durante la
+narración). **Los efectos se igualan por lo fuerte que suenan**, no por su pico: su momento más fuerte (la sonoridad en
 ventanas de 400 ms) queda a -23 LUFS con `db: 0`, unos 9 dB por debajo de la voz. Igualados por el pico, los cortos y secos
 (un pop, una moneda, una palmada) quedaban hasta 12 dB más bajos que los largos, y los tonos puros (un silbido) muy altos:
 cada vídeo los corregía a mano con `db` de -13 a +8. Ningún efecto pasa de -1 dBFS de pico antes de mezclarse (si para
@@ -112,8 +112,8 @@ def mezcla(video: Path) -> dict:
         fi, fo = float(mus.get("entrada") or 0.15), float(mus.get("salida") or 0.5)
         filtros.append(f"[{n}:a]aresample=48000,atrim=0:{dur:.3f},volume={g:.2f}dB,afade=t=in:d={fi},"
                        f"afade=t=out:st={max(0, dur - fo):.3f}:d={fo}[musc]")
-        # la música se agacha cuando la voz habla (poco: va ya baja)
-        filtros.append("[musc][llave]sidechaincompress=threshold=0.03:ratio=3:attack=15:release=350[mus]")
+        # La voz ya está nivelada y comprimida. Una reducción suave deja oír el fondo bajo la narración.
+        filtros.append("[musc][llave]sidechaincompress=threshold=0.06:ratio=2:attack=15:release=350[mus]")
         pistas.append("[mus]")
         informe["musica"] = {"archivo": mus["archivo"], "db": round(g, 2)}
         n += 1

@@ -85,6 +85,10 @@ export function prepararCamara(claves, T, t0) {
 export function evaluarCamara(claves, t, sujeto, aspecto) {
   let i = 0;
   while (i + 1 < claves.length && claves[i + 1].t <= t) i++;
+  return poseEnClave(claves, i, t, sujeto, aspecto);
+}
+
+function poseEnClave(claves, i, t, sujeto, aspecto) {
   const c = claves[i];
   const tRef = c.sigue ? t : c.t;
   let p = empuja(poseDe(c, tRef, sujeto, aspecto), c, t - c.t);
@@ -93,13 +97,13 @@ export function evaluarCamara(claves, t, sujeto, aspecto) {
     const dur = c.mov === 'corte' ? 0 : c.dur ?? 0.3;
     const k = dur > 0 ? limita((t - c.t) / dur) : 1;
     if (k < 1) {
-      const a = claves[i - 1];
-      const q = empuja(poseDe(a, a.sigue ? c.t : a.t, sujeto, aspecto), a, c.t - a.t);
+      // Si una clave interrumpe un movimiento, sale del encuadre alcanzado en ese instante.
+      const q = poseEnClave(claves, i - 1, c.t, sujeto, aspecto);
       const e = curva(c.mov || 'rafaga', k);
       p = {
         pos: [mezcla(q.pos[0], p.pos[0], e), mezcla(q.pos[1], p.pos[1], e), mezcla(q.pos[2], p.pos[2], e)],
         mira: [mezcla(q.mira[0], p.mira[0], e), mezcla(q.mira[1], p.mira[1], e), mezcla(q.mira[2], p.mira[2], e)],
-        fov: mezcla(q.fov, p.fov, e), balanceo: mezcla(q.balanceo, p.balanceo, e), i, e,
+        fov: mezcla(q.fov, p.fov, e), balanceo: mezcla(q.balanceo, p.balanceo, e), i, e, anterior: q,
       };
     }
   }

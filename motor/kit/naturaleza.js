@@ -210,10 +210,12 @@ registrar('charco', { mundo: M, desc: 'Charco o charca de agua (óvalo de `ancho
   return p.fin();
 });
 
-registrar('camino', { mundo: M, desc: 'Banda de camino pegada al suelo: `largo` hacia el fondo (eje Z; gíralo 90 para cruzar el plano) por `ancho`. `textura`: "tierra", "adoquin", "hormigon", "baldosa", "tablones"...', op: { largo: 30, ancho: 3, textura: 'tierra', color: null } }, (o) => {
+registrar('camino', { mundo: M, desc: 'Banda de camino pegada al suelo: `largo` hacia el fondo (eje Z; gíralo 90 para cruzar el plano) por `ancho`. `textura`: un nombre o una ficha con `tipo` y opciones del mosaico.', op: { largo: 30, ancho: 3, textura: 'tierra', color: null } }, (o) => {
   const p = new Pieza('camino', { tinta: 'suelo' });
-  const fn = tex[o.textura] || tex.tierra;
-  p.plano({ suelo: true, tam: [o.ancho, o.largo], en: [0, 0.014, 0], textura: fn(o.color ? { color: o.color } : {}), sombra: false });
+  const { tipo, ...opciones } = typeof o.textura === 'object' && o.textura ? o.textura : { tipo: o.textura };
+  const fn = tex[tipo] || tex.tierra;
+  const textura = fn(o.color ? { ...opciones, color: o.color } : opciones);
+  p.plano({ suelo: true, tam: [o.ancho, o.largo], en: [0, 0.014, 0], textura, sombra: false });
   return p.fin();
 });
 

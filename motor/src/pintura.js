@@ -174,13 +174,30 @@ export const tex = {
       trazos(g, w, h, r, 9, [tono(p.color, 0.66)], 14, 46, Math.PI / 2, 1.2, 2.2, 0.55);
     }, p.semilla);
   },
-  /** Hierba: briznas claras y oscuras. */
+  /** Hierba: claros suaves con grupos de briznas y hojas. */
   hierba(o = {}) {
-    const p = { color: '#69a53a', metros: 4, semilla: 1, ...o };
+    const p = { color: '#6ca64d', metros: 4, semilla: 1, ...o };
     return texturaPropia(clave('hierba', p), p.metros, 512, (g, w, h, r) => {
       g.fillStyle = p.color; g.fillRect(0, 0, w, h);
-      manchas(g, w, h, r, 30, p.color, 30, 80, 0.4);
-      trazos(g, w, h, r, 520, [tono(p.color, 0.78), tono(p.color, 0.86), mezclaColor(p.color, '#d8f27a', 0.32), mezclaColor(p.color, '#f2f5a0', 0.22)], 10, 26, -Math.PI / 2, 0.45, 3.4, 0.6);
+      const claro = mezclaColor(p.color, '#e6d385', 0.3), oscuro = mezclaColor(p.color, '#305a50', 0.38);
+      motas(g, w, h, r, 24, [claro, oscuro], 30, 92, 0.22);
+      motas(g, w, h, r, 160, [claro, oscuro, tono(p.color, 1.1)], 1.4, 4.3, 0.42);
+      for (let i = 0; i < 112; i++) {
+        const x = r() * w, y = r() * h, largo = r.entre(6, 17);
+        g.fillStyle = rgba(r.elige([claro, oscuro, tono(p.color, 0.88)]), r.entre(0.36, 0.58));
+        envuelto(w, h, x, y, largo * 2, (X, Y) => {
+          g.beginPath();
+          for (const lado of [-1, 0, 1]) {
+            const punta = X + lado * largo * 0.64;
+            const alto = largo * (lado === 0 ? 1 : 0.68);
+            g.moveTo(X + lado * 2 - 1.2, Y);
+            g.quadraticCurveTo(X + lado * alto * 0.32, Y - 0.7 * alto, punta, Y - alto);
+            g.quadraticCurveTo(X + lado * alto * 0.68 + 2.5, Y - 0.5 * alto, X + lado * 2 + 1.2, Y);
+            g.closePath();
+          }
+          g.fill();
+        });
+      }
     }, p.semilla);
   },
   /** Tierra batida, arena o nieve (cambia el color): manchas, piedrecillas y rodadas suaves. */

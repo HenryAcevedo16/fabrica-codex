@@ -91,8 +91,9 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 
 ### 3.4 Cómo se escribe
 
-- **Hablado, no escrito.** Frases que se dicen de un tirón, contracciones y coloquialismos del idioma, ninguna subordinada
-  que obligue a volver atrás. Una idea por frase.
+- **Escribe para el oído.** Una idea por frase. Pon pronto el verbo y deja claro quién actúa. Cuando cambia el personaje,
+  vuelve a nombrarlo por su oficio o su papel si «él» puede referirse a dos personas. Usa el registro coloquial del idioma,
+  con frases que se entiendan al oírlas una sola vez.
 - **Presente** para contar (el gancho va en pasado; lo demás, casi todo en presente). En español, pretérito simple, no
   compuesto.
 - **Concreto**: 82 agujeros, 39 pies, 15 minutos, «un traje blanco», «una silla de playa». Una cifra exacta hace creíble lo
@@ -106,6 +107,20 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 - **Verdad**: el mecanismo y el hecho central son reales y se han comprobado en dos fuentes. La historia que lo envuelve
   puede ser una fábula (personajes sin nombre, escenas inventadas), pero no afirma como hecho histórico lo que no lo es: nada
   de «así se inventó…» si no fue así. Fechas, cifras y nombres propios, solo los comprobados.
+
+Haz una pasada de redacción en el idioma del encargo antes de cerrar el guion.
+
+1. **Gancho y situación.** Comprueba que la primera frase deja claro qué hizo alguien y qué tiene de raro. Usa la segunda
+   para contar qué se juega el personaje o quién se le opone. Quita las frases de suspense que solo retrasan ese dato.
+2. **Escalada.** En cada paso, alguien toma una decisión, aparece un obstáculo o cambia quién lleva ventaja. Si dos frases
+   cumplen la misma función, quédate con la que deje ver mejor la acción.
+3. **Mecanismo y remate.** Usa una comparación que reproduzca la causa y el efecto importantes. Vuelve enseguida a la
+   historia y termina con la consecuencia concreta. Si hay una frase que explica el chiste después, córtala.
+4. **Lectura seguida.** Lee el texto de principio a fin al ritmo de la voz. Donde tropieces, simplifica la frase. Donde
+   pierdas de vista quién actúa o por qué ocurre algo, acláralo ahí mismo. Vuelve a contar las palabras después de editar.
+
+«El jefe procede a inspeccionar la caja y se da cuenta de que esta se encuentra vacía» se puede acortar a «El jefe abre la
+caja. Está vacía». La segunda frase reserva el énfasis para el descubrimiento.
 
 ### 3.5 El ritmo de la voz
 
@@ -145,7 +160,7 @@ Entra una de tres cosas: una **idea suelta**, un **enlace** (Wikipedia, un artí
 4. **Decidir qué se dramatiza**: quién se ríe, qué hace el rival, cuál es el remate. Lo inventado tiene que ser verosímil y no
    contradecir lo comprobado.
 5. **Escribir tres ganchos** de moldes distintos y quedarse con el que más promete con menos palabras.
-6. **Escribir el guion** con la tabla del 3.3, contar las palabras y leerlo en voz alta (mentalmente) buscando dónde se traba.
+6. **Escribir el guion** con la tabla del 3.3 y hacer la pasada de redacción del 3.4 antes de cerrar `guion.txt` y `guion.md`.
 
 Por nicho, dónde suele estar la historia:
 - **Hackers y tecnología**: un truco ridículamente simple que tumba algo enorme (un silbato, una errata, una contraseña en un
@@ -165,6 +180,9 @@ Por nicho, dónde suele estar la historia:
 - **La luz cuenta el tiempo y el ánimo**: mediodía al empezar, atardecer cuando la cosa se tuerce, noche azul para el
   peligro o la explicación, amanecer para el remate. Cambia de dos a cuatro veces por vídeo.
 - **Color**: muy saturado y con contraste; luz cálida, sombras azules o violetas. Nada de pasteles ni de grises.
+- **Profundidad del plató.** Compón un primer término discreto, deja despejada la zona de la acción y da al fondo una
+  silueta que identifique el lugar. Agrupa los detalles alrededor de entradas, caminos o muebles. Reserva los contrastes
+  más fuertes para los personajes y el objeto que importa en ese plano.
 
 ### 5.2 Los personajes
 
@@ -173,6 +191,8 @@ Por nicho, dónde suele estar la historia:
 - Cuerpo de tubo con su ropa (un color, una franja, un cinturón) que dice quién es; brazos de palo con un punto por mano.
 - **El oficio se lee por el sombrero y el color**: corona, casco, capucha, visera, chistera. El protagonista, un color que no
   lleve nadie más, y el mismo en todo el vídeo.
+- **El vestuario distingue a los personajes.** Dale a cada uno una silueta y un detalle que se reconozcan en plano medio,
+  como un cuello, un delantal o un chaleco. En primer plano, comprueba que siguen leyéndose los ojos y la boca.
 - Reaccionan a todo: gota de sudor, signo de exclamación, zetas, carcajada con colorete. Un personaje quieto y serio en
   pantalla es un fallo.
 - El narrador nunca sale. Cuando un personaje dice su frase, se le mueve la boca.
@@ -193,10 +213,30 @@ Una palabra cada vez (dos o tres si son muy cortas), blanca, sans redonda muy gr
 hacia el 70 % de la altura. Cambia en seco con la voz. Se respeta la puntuación de la palabra («noche,», «¿otra vez?»).
 Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 
+### 5.5 El montaje
+
+- **Abre con la acción del gancho.** Encuadra desde el primer fotograma al personaje y al objeto que hacen rara la acción.
+  Muestra el gesto en cuanto se nombra. Pasa al contexto cuando ya se entiende qué está pasando.
+- **Dale un propósito a cada cambio de imagen.** Usa el plano general para situar, el plano corto para enseñar el detalle
+  decisivo y la reacción para mostrar cómo cambia la situación. Dentro de un plano, un gesto o un objeto en movimiento
+  puede llevar la atención al siguiente punto. Deja tiempo para ver cómo acaba el gesto antes de mover la cámara.
+- **Orienta al espectador entre planos.** Si la acción continúa, sigue el objeto o conserva la dirección del movimiento.
+  Si cambia el lugar o pasa el tiempo, sitúa al espectador al inicio del plano con un elemento reconocible del nuevo sitio
+  o un cambio de luz. Reserva las transiciones más llamativas para los giros de la historia.
+- **Haz visible la causa antes de la consecuencia.** En la explicación, muestra primero qué produce el efecto y después qué
+  cambia. Alinea el gesto, el efecto sonoro y la palabra que lo explica. En el remate, deja visible la consecuencia hasta
+  la última palabra del narrador.
+- **Anima las acciones decisivas en tres tiempos.** Antes del gesto se ve la intención, después se ve el contacto o el
+  cambio, y al final alguien responde o vuelve a una pose de reposo. Especifica esos momentos en el plan de planos y usa
+  `durPose` para darles su propio ritmo. Comprueba el gesto en la previa en movimiento.
+
 ## 6. El sonido
 
 - **Voz**: un narrador, tono firme y constante, rápido. Es lo que más alto suena.
-- **Música**: un fondo ligero y juguetón (o del ambiente de la historia), unos 11 dB por debajo de la voz. Una sola pieza.
+- **Música de fondo.** Elige una sola pieza instrumental de la biblioteca que acompañe el tono de la historia. En
+  `sonido.json`, elige con `desde` un tramo que suene desde el arranque y cubra el vídeo entero. Parte del nivel de la casa
+  (unos 11 dB por debajo de la voz antes de la atenuación durante la narración). Si el fondo apenas se oye o enmascara
+  alguna palabra, ajusta `musica.db` o elige otra pista y vuelve a escuchar la mezcla.
 - **Efectos**: uno por cada cosa que pasa (un golpe, un silbido en cada barrido, una caída, un «pop» cuando aparece algo).
   De 12 a 25 por vídeo. Van en su palabra, o hasta tres fotogramas antes.
 - **Nivel**: −14 LUFS, muy comprimido.
@@ -204,11 +244,18 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 
 ## 7. Antes de dar un vídeo por bueno
 
+Reproduce la previa con su mezcla, de principio a fin y a velocidad normal, en vertical y a tamaño de móvil si puedes.
+Apunta el segundo o la palabra de cada tramo que cueste seguir y un cambio concreto para corregirlo. Prioriza que se
+entiendan el gancho, los cambios de lugar y la explicación. En los tramos dudosos, mira primero la imagen sin sonido
+para comprobar si la acción se lee. Vuelve a escucharlos con la mezcla para comprobar que se entiende cada palabra y
+que los efectos caen con la acción. Repite la comprobación de los tramos retocados en el máster.
+
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
 - [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica); el vídeo dura de 55 a 59,5 s y acaba en la última palabra.
 - [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate.
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] Cada frase tiene su imagen, y cada cosa que pasa, su efecto de sonido.
+- [ ] Se oye la música de fondo en la mezcla y se entiende la voz incluso en el gancho y el remate.
 - [ ] Los subtítulos dicen lo que dice la voz, palabra por palabra.
 - [ ] Nada copiado de la referencia, y los créditos de música y efectos, en la descripción.
