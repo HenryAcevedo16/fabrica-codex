@@ -166,6 +166,11 @@ Por nicho, dónde suele estar la historia:
   peligro o la explicación, amanecer para el remate. Cambia de dos a cuatro veces por vídeo.
 - **Color**: muy saturado y con contraste; luz cálida, sombras azules o violetas. Nada de pasteles ni de grises.
 
+- **Objeto principal.** Anota en `planos.md` su tamaño frente al personaje, material, rasgos que lo identifican y cómo
+  se manipula. Define qué detalle necesita un primer plano. Comprueba la pieza desde el ángulo del plano más cercano
+  y, si alguien la sostiene, comprueba el agarre. Usa luces reconocibles, como una ventana o una lámpara, para separar
+  la acción del fondo.
+
 ### 5.2 Los personajes
 
 - Cabeza blanca y casi redonda, grande (un tercio del personaje), contorno grueso ciruela oscuro. Cara de cuatro trazos: ojos
@@ -179,13 +184,18 @@ Por nicho, dónde suele estar la historia:
 
 ### 5.3 La cámara
 
-- Aguanta quieta el 80 % del tiempo (con un empuje lento hacia delante) y se mueve en **ráfagas**: arranca a toda velocidad y
-  frena en 8 a 10 fotogramas.
+- Sostén el encuadre cuando haga falta leer un gesto. Acompaña los movimientos que explican la acción con un
+  desplazamiento suave. Reserva las ráfagas de 8 a 10 fotogramas para golpes y giros.
 - Pasa de un sitio a otro **siguiendo algo** (una bala, una chispa por una mecha, una moneda), con un barrido, atravesando
   una ventana, o con un fundido de 6 a 8 fotogramas. Un destello blanco de 4 fotogramas vale como golpe.
 - Baja, a la altura de los personajes; inclinada cuando algo se cae o se tuerce; primeros planos de cara para las reacciones
   y planos muy abiertos para enseñar el tamaño de algo (un ejército, una ciudad, un cañón).
 - Fondo desenfocado en los planos cortos y medios; los generales, nítidos.
+
+- **Encadena la atención.** Según lo que explique la frase, pasa de la cara a la mano, al objeto, a la consecuencia o a
+  la reacción. Une los encuadres del mismo gesto con seguimiento suave cuando ayude a conservar el recorrido. Cambia
+  de objetivo en la palabra que identifica el detalle y deja aire en la dirección del movimiento. Diseña un plano
+  propio de esa historia que muestre su mecanismo o su giro de forma memorable.
 
 ### 5.4 Los subtítulos
 
@@ -204,6 +214,11 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 
 ## 7. Antes de dar un vídeo por bueno
 
+Antes de montar todos los actos, revisa en movimiento el gancho y el plano que explica el mecanismo. Para el
+seguimiento y los primeros planos, usa `revisionEncuadre` y marca los puntos visibles de la pieza principal
+(`motor/API.md`, § 7). Comprueba que se ven durante el gesto y que el rostro, la escala y el contacto con objetos
+aguantan los cambios de ángulo. Verifica también que los subtítulos dejan libre la acción.
+
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
 - [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica); el vídeo dura de 55 a 59,5 s y acaba en la última palabra.
@@ -212,3 +227,6 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 - [ ] Cada frase tiene su imagen, y cada cosa que pasa, su efecto de sonido.
 - [ ] Los subtítulos dicen lo que dice la voz, palabra por palabra.
 - [ ] Nada copiado de la referencia, y los créditos de música y efectos, en la descripción.
+
+Referencia técnica para seguimiento, preparación de la utilería y revisión temprana.
+[RicksClips Animation Skill V1.2](https://github.com/dunghieu2510/RicksClips_Animation_Skill_V1.2)

@@ -150,6 +150,9 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         "investigar, guion, voz, plan de planos, platós, historia, fotos, sonido, previa, crítica, render final, mezcla y control "
         f"de calidad, hasta dejar el máster en `{rel}/renders/{e['nombre']}.mp4` y tu `{rel}/INFORME.md`.",
         "",
+        "Para el plan y la animación, aplica los apartados 5 y 7 de la biblia sobre seguimiento de cámara, "
+        "detalle del objeto principal y revisión temprana del gancho y del mecanismo.",
+        "",
         "Trabaja en la carpeta del vídeo e investiga en la web. Usa el proveedor de voz configurado "
         "y apunta lo gastado. En modo local renderiza en este equipo.",
         "",

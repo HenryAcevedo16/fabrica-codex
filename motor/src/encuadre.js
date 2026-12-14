@@ -5,7 +5,7 @@ function visible(objeto) {
   return true;
 }
 
-/** Revisa la cámara, las cabezas y los sólidos. */
+/** Revisa la cámara, las cabezas y los puntos clave de las piezas. */
 export function revisarPlano(cam, reparto, nombres, conf, piezas) {
   const avisos = [];
   const cajas = Object.entries(conf.solidos || {}).flatMap(([id, { min, max, pieza }]) => {
@@ -15,7 +15,7 @@ export function revisarPlano(cam, reparto, nombres, conf, piezas) {
     if (!objeto) throw new Error(`revisión de encuadre: no existe la pieza «${pieza}»`);
     if (!visible(objeto)) return [];
     objeto.updateWorldMatrix(true, false);
-    return [{ id, caja, inversa: objeto.matrixWorld.clone().invert() }];
+    return [{ id, caja, pieza, inversa: objeto.matrixWorld.clone().invert() }];
   });
   const local = (v, inversa) => inversa ? v.clone().applyMatrix4(inversa) : v;
   const margen = conf.margen ?? 0.02;
@@ -45,6 +45,23 @@ export function revisarPlano(cam, reparto, nombres, conf, piezas) {
     if (fuera(ojos)) continue;
     for (const solido of cajas) {
       if (tapa(ojos, solido)) avisos.push({ tipo: 'rostro_tapado', actor: nombre, solido: solido.id });
+    }
+  }
+  for (const [pieza, coordenadas] of Object.entries(conf.puntosPieza ?? {})) {
+    const objeto = piezas[pieza];
+    if (!objeto) throw new Error(`revisión de encuadre: no existe la pieza «${pieza}»`);
+    if (!visible(objeto)) {
+      avisos.push({ tipo: 'pieza_oculta', pieza });
+      continue;
+    }
+    objeto.updateWorldMatrix(true, false);
+    const puntos = coordenadas.map((punto) => new THREE.Vector3().fromArray(punto).applyMatrix4(objeto.matrixWorld));
+    const encuadrados = puntos.filter((punto) => !fuera(punto));
+    if (encuadrados.length !== puntos.length) avisos.push({ tipo: 'pieza_recortada', pieza });
+    for (const solido of cajas) {
+      if (solido.pieza !== pieza && encuadrados.some((punto) => tapa(punto, solido))) {
+        avisos.push({ tipo: 'pieza_tapada', pieza, solido: solido.id });
+      }
     }
   }
   return avisos;

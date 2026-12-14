@@ -269,6 +269,18 @@ cámaras dentro de paredes, declara los volúmenes opacos en `solidos` como
 `{ pared: { min: [-3, 0, -2], max: [3, 4, -1.5] } }`. Incluye `pieza: 'id'` si la caja debe seguir la transformación
 de una pieza. Para puertas o arcos, usa varias cajas pequeñas que dejen el hueco libre.
 
+`puntosPieza` protege detalles del objeto principal en coordenadas locales de la pieza. Se les aplica su posición,
+escala y giro del fotograma. Declara solo los puntos que deban leerse durante ese plano, como los bordes de una pantalla
+o la entrada de un cartucho. Se indican piezas ocultas, puntos fuera de cuadro y puntos tapados por los sólidos
+declarados. Para la oclusión se excluyen los sólidos ligados al mismo objeto.
+
+```js
+revisionEncuadre: {
+  puntosPieza: { consola: [[-.22, .14, .03], [.22, .14, .03], [0, -.12, .04]] },
+  solidos: { mostrador: { min: [-1, 0, .45], max: [1, .9, .7] } },
+},
+```
+
 ## 8. Efectos
 
 Tarjetas dentro del mundo, animadas desde su `t`:
