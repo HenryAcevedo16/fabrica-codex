@@ -10,6 +10,7 @@ import { Subtitulos } from './subtitulos.js';
 import { Efectos } from './efectos.js';
 import { Multitud } from './multitud.js';
 import { resolverLuz, mezclarLuz } from './luces.js';
+import { revisarPlano } from './encuadre.js';
 import { limita } from './util.js';
 
 export { Pieza, pieza, medidas } from './ayudas.js';
@@ -247,6 +248,7 @@ class Corto {
     for (const [clave, m] of Object.entries(this.multitudes)) if (clave.startsWith(pl.plato + '/')) { m.grupo.visible = pl.multitudes.includes(clave.split('/')[1]); if (m.grupo.visible) m.actualizar(t, cam, plato); }
     this.efectos[pl.plato].actualizar(pl.efectos, t, cam, (nombre, ancla, v) => { const a = this.reparto[nombre]; return a && estados[nombre] ? a.ancla(ancla, v) : null; });
     if (typeof pl.alFotograma === 'function') pl.alFotograma(t - pl.de, { t, plato, piezas: plato.piezas, camara: cam, actores: estados, THREE });
+    if (destino === null) return revisarPlano(cam, this.reparto, Object.keys(estados), pl.revisionEncuadre, plato.piezas);
     // foco: cada clave de cámara enfoca a su sujeto (o a `foco`); al moverse la cámara, se pasa de uno a otro
     const _f = new THREE.Vector3(), _adelante = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
     const focoDe = (c) => {
@@ -263,6 +265,38 @@ class Corto {
     if (pose.e < 1 && pose.i > 0) { const fa = focoDe(pl.camara[pose.i - 1]); fc = { dist: fa.dist + (fc.dist - fa.dist) * pose.e, px: fa.px + (fc.px - fa.px) * pose.e }; }
     const foco = fc.dist, desenfoque = fc.px;
     this.tuberia.pintar(destino, { escena: plato.escena, camara: cam, foco, desenfoque, grado: { ...luz.grado, ...(this.def.grado || {}), ...(pl.grado || {}) } });
+  }
+
+  /** Muestrea los planos marcados sin presentar sus fotogramas. */
+  revisarEncuadre({ fps = 8 } = {}) {
+    if (!this.montado) throw new Error('el corto todavía no está montado');
+    if (!Number.isFinite(fps) || fps <= 0 || fps > this.fps) throw new Error(`fps debe estar entre 0 y ${this.fps}`);
+    const avisos = [];
+    const tiempo = this.t ?? 0;
+    try {
+      for (const pl of this.planos) {
+        if (!pl.revisionEncuadre) continue;
+        const abiertos = new Map();
+        for (let i = 0; pl.de + i / fps < pl.a && pl.de + i / fps < this.duracion; i++) {
+          const t = pl.de + i / fps;
+          const presentes = new Set();
+          for (const aviso of this._pintaPlano(pl, t, null)) {
+            const clave = JSON.stringify(aviso);
+            presentes.add(clave);
+            if (abiertos.has(clave)) abiertos.get(clave).hasta = t;
+            else {
+              const tramo = { plano: pl.i + 1, ...aviso, desde: t, hasta: t };
+              abiertos.set(clave, tramo);
+              avisos.push(tramo);
+            }
+          }
+          for (const clave of abiertos.keys()) if (!presentes.has(clave)) abiertos.delete(clave);
+        }
+      }
+    } finally {
+      this.render(tiempo);
+    }
+    return avisos;
   }
 
   /** Pinta el instante t (segundos). */

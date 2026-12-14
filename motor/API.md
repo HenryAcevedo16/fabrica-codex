@@ -261,6 +261,14 @@ visibilidad (un texto, un color), puede traer `userData.reposo = (g) => { ... }`
 `anclaDe(actor, 'manoDer')` (un ancla de un actor del plano, en el mundo), `porCamino(puntos, k)`, `lleva(pieza, punto,
 { camara, acerca, gira, escala })` (la pone ahí, visible y de cara a la cámara), `esconde`, `tiende(cable, a, b)` y `deCara`.
 
+**Revisión de encuadre.** Añade `revisionEncuadre: {}` a los planos por comprobar y, con la escena montada, llama a
+`window.__corto.revisarEncuadre({ fps: 8 })` desde la consola. Devuelve el número de plano, el tipo de aviso y el tramo
+muestreado en segundos. Comprueba ojos, sienes y coronilla, incluidas las prendas de cabeza. Con `actores: ['minero']` puedes
+elegir a quién revisar, y con `permitirRecorte: ['minero']` admitir un recorte intencional. Para detectar oclusiones y
+cámaras dentro de paredes, declara los volúmenes opacos en `solidos` como
+`{ pared: { min: [-3, 0, -2], max: [3, 4, -1.5] } }`. Incluye `pieza: 'id'` si la caja debe seguir la transformación
+de una pieza. Para puertas o arcos, usa varias cajas pequeñas que dejen el hueco libre.
+
 ## 8. Efectos
 
 Tarjetas dentro del mundo, animadas desde su `t`:

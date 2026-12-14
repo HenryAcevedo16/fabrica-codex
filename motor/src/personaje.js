@@ -601,6 +601,8 @@ export function anclas(aspecto, estado) {
   const tope = Math.max(CB + G / 2, A.sombrero ? SOMB[A.sombrero].tope : 0, A.pelo ? PELO[A.pelo] : 0);
   return {
     coronilla: S.enCab(0, -CB),
+    sienIzq: S.enCab(-CA, -CB * 0.22),
+    sienDer: S.enCab(CA, -CB * 0.22),
     cabeza: [S.cab.x, S.cab.y],
     ojos: S.enCab(S.fx, S.ojoY),
     boca: S.enCab(S.bocaX, S.bocaY),
